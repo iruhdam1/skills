@@ -1,6 +1,6 @@
 # Steer it
 
-A skill fixes the tells it knows. Steering fixes the rest: made-up facts, guesses, and "it checked" claims that weren't checked. Three moves did most of the work in our drills (week of 23 Nov 2026, 4 Claude models, one fictional brand).
+A skill fixes the tells it knows. Steering fixes the rest: made-up facts, guesses, and "it checked" claims that weren't checked. Three moves did most of the work in our drills (week of 23 Nov 2026, 4 Claude models, one fictional brand). Full results: [SCENARIOS.md](SCENARIOS.md).
 
 ## The three moves
 
