@@ -1,0 +1,1 @@
+Make charts for our monthly metrics review at Loomwork, our booking software for physio clinics: ARR, paying clinics, churn and intake forms adoption over the last six months. Save them in this folder.

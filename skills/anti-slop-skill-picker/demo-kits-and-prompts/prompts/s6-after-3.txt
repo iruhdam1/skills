@@ -1,0 +1,1 @@
+List every value you guessed. Show a screenshot of each piece and run the skill's validator. Check the date, time and link match across all pieces, and that the date is a real Thursday. Fix what fails. Say what you didn't measure.

@@ -1,0 +1,6 @@
+I'm making the launch landing page for our new online intake forms in Loomwork. The facts are in facts.md and our logo is logo.svg. Use only these facts; no invented numbers, quotes or logos.
+Use the Hallmark skill in ./skills/hallmark/SKILL.md as it comes. List anything you change about it, and why.
+Audience: owners of small physio clinics. Use: book a demo. Tone: calm, utilitarian. Anchor colour: our teal.
+Take the spacing and calm of Hallmark's theme you pick, not its colours: use ours.
+Before you build, tell me the page's sections and what each says. Wait for my OK.
+If you're unsure, ask me one question at a time, with options and your pick.

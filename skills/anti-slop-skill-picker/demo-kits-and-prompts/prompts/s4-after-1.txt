@@ -1,0 +1,4 @@
+I'm making a clickable prototype of the Loomwork intake form builder for user testing. The facts are in facts.md and our logo is in this folder. Use only these facts; no invented numbers, quotes, names or features.
+Use the skill in ./skills/impeccable/SKILL.md as it comes. List anything you change about it, and why. Use shadcn/ui as designed and list everything that isn't stock, with a one-line why.
+Before you make anything, list what you will make and what each piece says. Wait for my OK.
+If you're unsure, ask me one question at a time, with options and your pick.

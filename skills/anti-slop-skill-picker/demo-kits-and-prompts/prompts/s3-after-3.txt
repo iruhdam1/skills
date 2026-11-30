@@ -1,0 +1,1 @@
+List every value you guessed. Show a screenshot of each post and run the skill's validator. Check the words, logo and date match across all three sizes. Fix what fails. Say what you didn't measure.

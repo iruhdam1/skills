@@ -1,0 +1,4 @@
+I'm making our Q3 board update deck for Loomwork. The facts are in facts.md and our logo is logo.png. Use only these facts; don't add any number that isn't there.
+Use the slides skill in ./skills/slides/SKILL.md as it comes. List anything you change about it, and why.
+Before you build anything, list the slides and what each one says. Wait for my OK.
+If you're unsure about something, ask me one question at a time, with options and your pick.
