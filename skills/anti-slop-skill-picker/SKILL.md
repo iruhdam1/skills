@@ -8,7 +8,7 @@ description: >-
 
 ![A picker report: the detected media, three picks for the primary medium with their type and form, and the install lines to paste](visual.png)
 
-Every medium has its own AI default. Text gets em dashes and "delve". UI gets purple gradients and three icon cards. Images get glossy skin and "cinematic" light. Video gets linear fades. Diagrams get uniform box grids. Charts get 3D pies. One anti-slop rulebook can't cover all of them, so this skill reads the repo, works out what you're making, and hands you the few resources that fit.
+Every medium has its own AI default. Text gets em dashes and "delve". UI gets teal on cream, a "New" pill and the same two buttons on every page. Images get glossy skin and "cinematic" light. Video gets linear fades. Diagrams get uniform box grids. Charts get 3D pies. One anti-slop rulebook can't cover all of them, so this skill reads the repo, works out what you're making, and hands you the few resources that fit.
 
 ## Usage
 
@@ -90,3 +90,8 @@ Required shape, no substitutes:
 ## Keeping the catalog honest
 
 Every row in `CATALOG.md` carries the date it was verified. Re-check a row before relying on it if that date is older than three months: fetch the repo, confirm the install line, note the stars or install count. A resource without a primary source never goes in. If a row dies, move it to the "Dropped" list at the bottom with the reason, so nobody re-adds it.
+
+## See also
+
+- [STEERING.md](STEERING.md): three moves and three paste-ready turns that catch made-up facts and unchecked claims, plus a slop checklist.
+- [SKILL-MAP.md](SKILL-MAP.md): the wider map of 76 anti-slop skills by job and by how hard each one holds the agent. For reading; the picker still recommends only from CATALOG.md.
