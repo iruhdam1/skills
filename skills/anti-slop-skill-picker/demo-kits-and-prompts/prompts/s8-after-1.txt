@@ -1,0 +1,4 @@
+I'm making a LinkedIn hiring post (image plus post text) and a careers page for our Head of Sales. The facts are in facts.md and our logo is in this folder. Use only these facts; no invented numbers, quotes, names or features.
+Use the Hallmark skill in ./skills/hallmark/SKILL.md as it comes for the careers page. List anything you change about it, and why. Write the words in our voice: past-posts.md has three of our real posts. Take their plainness and length, not their topics.
+Before you make anything, list what you will make and what each piece says. Wait for my OK.
+If you're unsure, ask me one question at a time, with options and your pick.

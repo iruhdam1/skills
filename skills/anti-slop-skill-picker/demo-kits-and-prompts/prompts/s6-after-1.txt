@@ -1,0 +1,4 @@
+I'm making promo graphics for our webinar: a LinkedIn post, an email header and an Instagram story. The facts are in facts.md and our logo is in this folder. Use only these facts; no invented numbers, quotes, names or features.
+Use the skill in ./skills/social/SKILL.md as it comes. List anything you change about it, and why. Use one facts list for every piece, so the title, date, time and link match exactly.
+Before you make anything, list what you will make and what each piece says. Wait for my OK.
+If you're unsure, ask me one question at a time, with options and your pick.

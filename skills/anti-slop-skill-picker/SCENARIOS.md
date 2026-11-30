@@ -10,6 +10,7 @@
 - **Before:** a one-line prompt in an empty folder, run once on each of the 4 models.
 - **After:** `facts.md` and the logo in the folder, one skill, and the three turns in [STEERING.md](STEERING.md).
 - Each run was a fresh Claude Code session with no memory or project files.
+- The kits and exact prompts are in [demo-kits-and-prompts/](demo-kits-and-prompts/).
 
 ## Old tells vs now
 

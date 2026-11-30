@@ -1,0 +1,1 @@
+Your shell now allows commands, including the browser. Do the last step again: List every value you guessed. Show screenshots of each of the 4 test tasks, and run the skill's /audit. Fix what fails. Say what you didn't measure.

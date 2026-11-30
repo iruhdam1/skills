@@ -1,0 +1,1 @@
+List every value you guessed. Show a screenshot of each chart and run the skill's palette validator. Check every plotted value against metrics.csv. Fix what fails. Say what you didn't measure.
