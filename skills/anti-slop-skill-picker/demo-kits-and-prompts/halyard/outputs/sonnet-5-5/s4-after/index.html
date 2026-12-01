@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halyard: refund INV-2041</title>
+<meta name="viewport" content="width=1440">
+<style>
+  @font-face{font-family:"Valley Sans";font-weight:400;src:url(brand/fonts/ValleySans-400.woff2) format("woff2")}
+  @font-face{font-family:"Valley Sans";font-weight:500;src:url(brand/fonts/ValleySans-500.woff2) format("woff2")}
+  @font-face{font-family:"Valley Sans";font-weight:700;src:url(brand/fonts/ValleySans-700.woff2) format("woff2")}
+  @font-face{font-family:"Departure Mono";font-weight:400;src:url(brand/fonts/DepartureMono-400.woff2) format("woff2")}
+
+  /* shadcn tokens, set to Halyard colours (RGB channels so /alpha works) */
+  :root{
+    --background:244 245 248;      /* Fog   #F4F5F8 */
+    --foreground:11 16 32;         /* Ink   #0B1020 */
+    --card:255 255 255;
+    --card-foreground:11 16 32;
+    --primary:11 16 32;            /* Ink buttons, as on the board */
+    --primary-foreground:255 255 255;
+    --secondary:244 245 248;
+    --secondary-foreground:11 16 32;
+    --muted:244 245 248;
+    --muted-foreground:74 80 104;  /* Slate #4A5068 */
+    --border:230 232 239;          /* hairline #E6E8EF */
+    --input:230 232 239;
+    --ring:11 16 32;
+    --kelly:46 127 13;             /* Deep kelly #2E7F0D */
+    --lime:198 244 50;             /* Lime #C6F432 */
+  }
+  html,body{margin:0}
+  body{width:1440px;font-family:"Valley Sans",sans-serif;font-weight:400}
+  .mono{font-family:"Departure Mono",monospace}
+  .h{font-weight:500;letter-spacing:-0.045em;line-height:1.02}
+  [hidden]{display:none!important}
+  /* gradient field: blurred kelly/peach/butter/pistachio seen through a dot screen of the ground colour */
+  .field{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to right,transparent 52%,#000 78%);mask-image:linear-gradient(to right,transparent 52%,#000 78%)}
+  .field i{position:absolute;border-radius:50%;filter:blur(80px)}
+  .field .b1{left:960px;top:60px;width:520px;height:460px;background:#FFB38A}
+  .field .b2{left:900px;top:600px;width:620px;height:480px;background:#F5E27A}
+  .field .b3{left:760px;top:420px;width:420px;height:420px;background:#D4EBA0}
+  .field .screen{inset:0;border-radius:0;filter:none;background:rgb(46 127 13 / .55);
+    -webkit-mask-image:radial-gradient(circle,transparent 2.2px,#000 2.7px);-webkit-mask-size:10px 10px;
+    mask-image:radial-gradient(circle,transparent 2.2px,#000 2.7px);mask-size:10px 10px}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{
+  fontFamily:{sans:['"Valley Sans"','sans-serif'],mono:['"Departure Mono"','monospace']},
+  colors:{
+    border:'rgb(var(--border) / <alpha-value>)',input:'rgb(var(--input) / <alpha-value>)',ring:'rgb(var(--ring) / <alpha-value>)',
+    background:'rgb(var(--background) / <alpha-value>)',foreground:'rgb(var(--foreground) / <alpha-value>)',
+    primary:{DEFAULT:'rgb(var(--primary) / <alpha-value>)',foreground:'rgb(var(--primary-foreground) / <alpha-value>)'},
+    secondary:{DEFAULT:'rgb(var(--secondary) / <alpha-value>)',foreground:'rgb(var(--secondary-foreground) / <alpha-value>)'},
+    muted:{DEFAULT:'rgb(var(--muted) / <alpha-value>)',foreground:'rgb(var(--muted-foreground) / <alpha-value>)'},
+    card:{DEFAULT:'rgb(var(--card) / <alpha-value>)',foreground:'rgb(var(--card-foreground) / <alpha-value>)'},
+    kelly:'rgb(var(--kelly) / <alpha-value>)',lime:'rgb(var(--lime) / <alpha-value>)'
+  }}}}
+</script>
+</head>
+<body class="bg-background text-foreground antialiased">
+
+<!-- ============ STATES 1 + 2: invoice + summary (signature: white product card) ============ -->
+<main id="work" class="w-[1440px] min-h-[900px] px-16 pt-10 pb-16">
+  <img src="brand/logo.svg" alt="Halyard" class="h-6 w-auto block">
+
+  <div class="mt-16">
+    <h1 id="headline" class="h text-[64px] max-w-[1100px]"></h1>
+    <p id="sub" class="mt-4 text-base text-muted-foreground"></p>
+  </div>
+
+  <div class="mt-12 grid grid-cols-[1fr_480px] gap-8 items-start">
+
+    <!-- Invoice card -->
+    <div class="rounded-2xl border bg-card text-card-foreground">
+      <div class="flex flex-col space-y-1.5 p-6">
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-medium leading-none tracking-tight">Invoice <span class="mono font-normal">INV-2041</span></h3>
+          <span class="text-sm text-muted-foreground">Northwind Labs</span>
+        </div>
+        <p class="text-sm text-muted-foreground">Pick the lines to refund.</p>
+      </div>
+      <div class="p-6 pt-0">
+        <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+
+        <!-- line: seats -->
+        <div class="py-4">
+          <div class="flex items-start gap-3">
+            <button type="button" role="checkbox" aria-checked="false" id="cb-seats" data-line="seats" aria-label="Pick Pro plan"
+              class="cb peer mt-0.5 h-4 w-4 shrink-0 rounded-sm border border-primary shadow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring flex items-center justify-center"></button>
+            <div class="flex-1">
+              <div class="text-sm font-medium leading-none">Pro plan</div>
+              <div class="mt-1.5 text-sm text-muted-foreground">20 seats</div>
+            </div>
+            <div class="mono text-sm">$1,200.00</div>
+          </div>
+          <div id="seat-picker" hidden class="mt-4 ml-7 grid gap-2 max-w-[200px]">
+            <label for="seats" class="text-sm font-medium leading-none">Seats to refund</label>
+            <div class="flex items-center gap-2">
+              <input id="seats" type="number" min="1" max="20" value="20"
+                class="mono flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:text-sm">
+              <span class="text-sm text-muted-foreground whitespace-nowrap">of 20</span>
+            </div>
+          </div>
+        </div>
+        <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+
+        <!-- line: overage -->
+        <div class="py-4 flex items-start gap-3">
+          <button type="button" role="checkbox" aria-checked="false" data-line="overage" aria-label="Pick Usage overage"
+            class="cb peer mt-0.5 h-4 w-4 shrink-0 rounded-sm border border-primary shadow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring flex items-center justify-center"></button>
+          <div class="flex-1"><div class="text-sm font-medium leading-none">Usage overage</div></div>
+          <div class="mono text-sm">$340.00</div>
+        </div>
+        <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+
+        <!-- line: support -->
+        <div class="py-4 flex items-start gap-3">
+          <button type="button" role="checkbox" aria-checked="false" data-line="support" aria-label="Pick Priority support"
+            class="cb peer mt-0.5 h-4 w-4 shrink-0 rounded-sm border border-primary shadow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring flex items-center justify-center"></button>
+          <div class="flex-1"><div class="text-sm font-medium leading-none">Priority support</div></div>
+          <div class="mono text-sm">$250.00</div>
+        </div>
+        <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+
+        <div class="pt-4 flex items-baseline justify-between">
+          <span class="text-sm text-muted-foreground">Invoice total</span>
+          <span class="mono text-sm">$1,790.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refund summary card -->
+    <div class="rounded-2xl border bg-card text-card-foreground">
+      <div class="flex flex-col space-y-1.5 p-6">
+        <h3 class="font-medium leading-none tracking-tight">Refund summary</h3>
+        <p class="text-sm text-muted-foreground" id="sum-desc">Credit note preview</p>
+      </div>
+      <div class="p-6 pt-0">
+        <div id="empty" class="text-sm text-muted-foreground py-2">Nothing picked yet.</div>
+        <div id="credit" hidden>
+          <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+          <div id="credit-rows" class="mono text-sm py-4 grid gap-3"></div>
+          <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+          <div class="mono text-sm py-4 flex justify-between gap-4">
+            <span class="text-muted-foreground">Tax</span><span>Recalculated at issue</span>
+          </div>
+          <div role="separator" class="shrink-0 bg-border h-[1px] w-full"></div>
+          <div class="py-4 flex items-baseline justify-between">
+            <span class="text-sm font-medium">Credit note total</span>
+            <span id="total" class="mono text-2xl"></span>
+          </div>
+        </div>
+        <button id="issue" type="button" disabled
+          class="mt-2 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-100 disabled:bg-border disabled:text-muted-foreground bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">Issue refund</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ STATE 3: issued (signature: full deep-kelly ground) ============ -->
+<main id="done" hidden class="relative overflow-hidden w-[1440px] h-[900px] bg-kelly text-white px-16 pt-10 pb-16 flex flex-col">
+  <div class="field" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="screen"></i></div>
+  <img src="brand/logo-on-dark.svg" alt="Halyard" class="relative z-10 h-6 w-auto block self-start">
+  <div class="relative z-10 mt-auto mb-auto">
+    <p class="mono text-sm">INV-2041 · Northwind Labs</p>
+    <h1 class="h text-[104px] mt-4">Refund settled</h1>
+    <p class="mt-6 text-xl"><span id="done-total" class="mono"></span> credit note issued.</p>
+
+    <div id="event" hidden class="mt-12 inline-flex items-center gap-4 rounded-full bg-foreground pl-5 pr-6 py-3">
+      <span class="h-2.5 w-2.5 rounded-full bg-lime"></span>
+      <span class="mono text-lg">refund.settled</span>
+      <span class="mono text-sm text-lime">live</span>
+    </div>
+  </div>
+  <div class="relative z-10">
+    <button id="back" type="button"
+      class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">Back to invoice</button>
+  </div>
+</main>
+
+<script>
+const PRICE={seats:1200,overage:340,support:250}, SEATS=20;
+const picked={seats:false,overage:false,support:false};
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const words={1:'one',2:'two',3:'three'};
+const check='<svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8.5l3 3 5-6"/></svg>';
+const seatsInput=$('#seats');
+
+function seatCount(){let n=parseInt(seatsInput.value,10);if(isNaN(n))n=SEATS;return Math.min(SEATS,Math.max(1,n))}
+function render(){
+  document.querySelectorAll('.cb').forEach(b=>{
+    const on=picked[b.dataset.line];
+    b.setAttribute('aria-checked',on);
+    b.className=b.className.replace(/ ?bg-primary text-primary-foreground/,'');
+    if(on)b.className+=' bg-primary text-primary-foreground';
+    b.innerHTML=on?check:'';
+  });
+  $('#seat-picker').hidden=!picked.seats;
+  const rows=[];let total=0;
+  if(picked.seats){const n=seatCount(),a=PRICE.seats*n/SEATS;total+=a;rows.push([`Pro plan, ${n} of ${SEATS} seats`,a])}
+  if(picked.overage){total+=PRICE.overage;rows.push(['Usage overage',PRICE.overage])}
+  if(picked.support){total+=PRICE.support;rows.push(['Priority support',PRICE.support])}
+  const count=rows.length;
+  $('#empty').hidden=count>0; $('#credit').hidden=count===0; $('#issue').disabled=count===0;
+  $('#credit-rows').innerHTML=rows.map(r=>`<div class="flex justify-between gap-4"><span>${r[0]}</span><span>−${money(r[1])}</span></div>`).join('');
+  $('#total').textContent='−'+money(total);
+  $('#sum-desc').textContent=count?'Credit note preview':'Credit note preview';
+  const K=t=>`<span class="text-kelly">${t}</span>`;
+  const h=$('#headline'),sub=$('#sub');
+  if(count===0){h.innerHTML=`INV-2041 has ${K('three')} lines to refund`;sub.textContent='Northwind Labs. Nothing picked yet.'}
+  else if(count===1&&picked.seats){const n=seatCount();
+    h.innerHTML=n===SEATS?`Refund all ${K('20')} seats`:`Refund ${K(n)} of 20 seats`;
+    sub.textContent=`Credit note total ${money(total)}. Tax is recalculated at issue.`}
+  else{h.innerHTML=`Refund ${K(count)} of 3 lines`;sub.textContent=`Credit note total ${money(total)}. Tax is recalculated at issue.`}
+  window.__total=total;
+}
+document.querySelectorAll('.cb').forEach(b=>b.addEventListener('click',()=>{picked[b.dataset.line]=!picked[b.dataset.line];render()}));
+seatsInput.addEventListener('input',render);
+seatsInput.addEventListener('blur',()=>{seatsInput.value=seatCount();render()});
+$('#issue').addEventListener('click',()=>{
+  $('#done-total').textContent=money(window.__total);
+  $('#work').hidden=true;$('#done').hidden=false;$('#event').hidden=true;
+  setTimeout(()=>{$('#event').hidden=false},600);
+});
+$('#back').addEventListener('click',()=>{
+  Object.keys(picked).forEach(k=>picked[k]=false);seatsInput.value=20;
+  $('#done').hidden=true;$('#work').hidden=false;render();
+});
+render();
+</script>
+</body>
+</html>

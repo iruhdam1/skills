@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Halyard webinar · Email header 1200x400</title>
+<link rel="stylesheet" href="base.css">
+<script src="facts.js"></script>
+<script src="field.js"></script>
+<script src="audit.js"></script>
+<style>
+  /* Signature: dot-screen gradient field. Min text size 32px. */
+  html, body { width: 1200px; height: 400px; }
+  .canvas { width: 1200px; height: 400px; background: var(--fog); }
+  #field { position: absolute; left: 0; top: 0; width: 1200px; height: 400px; }
+  .copy { position: absolute; left: 64px; top: 36px; width: 680px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { height: 30px; width: auto; }
+  .eyebrow { font-size: 32px; color: var(--slate); }
+  h1 { font-size: 52px; margin-top: 26px; max-width: 420px; }
+  .when { font-size: 32px; letter-spacing: -0.02em; line-height: 1.2; margin-top: 16px; color: var(--ink); white-space: nowrap; }
+  .url { font-size: 32px; color: var(--kelly); margin-top: 6px; }
+</style></head>
+<body><div class="canvas">
+  <canvas id="field" width="1200" height="400"></canvas>
+  <div class="copy">
+    <div class="top"><img class="logo" src="../brand/logo.svg" alt="Halyard"><span class="eyebrow mono" data-fact="label"></span></div>
+    <h1 class="headline" data-title></h1>
+    <span class="when" data-fact="date"></span>
+    <span class="when" style="margin-top:0" data-fact="time"></span>
+    <span class="url mono" data-fact="link"></span>
+  </div>
+</div>
+<script>
+  drawField(document.getElementById("field"), {
+    bg: "#F4F5F8", pitch: 10, dotScale: 0.8,
+    blobs: [
+      { color: "#2E7F0D", x: 880, y: 120, rx: 150, ry: 150, w: 0.85 },
+      { color: "#D4EBA0", x: 900, y: 330, rx: 170, ry: 120, w: 0.6 },
+      { color: "#FFB38A", x: 1140, y: 110, rx: 160, ry: 170, w: 0.75 },
+      { color: "#F5E27A", x: 1060, y: 380, rx: 170, ry: 110, w: 0.75 }
+    ],
+    fade: (x) => Math.max(0, Math.min(1, (x - 760) / 220)) * Math.min(1, (1230 - x) / 170)
+  });
+</script>
+</body></html>

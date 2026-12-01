@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halyard partial refunds: refund one line, settled in 82 ms</title>
+<meta name="description" content="Refund any line of an invoice, or part of a line, with one API call. Median 82 ms from call to refund.settled. Included in every Halyard plan.">
+<style>
+@font-face{font-family:"Valley Sans";src:url("brand/fonts/ValleySans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Valley Sans";src:url("brand/fonts/ValleySans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Valley Sans";src:url("brand/fonts/ValleySans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Departure Mono";src:url("brand/fonts/DepartureMono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --fog:#F4F5F8; --ink:#0B1020; --kelly:#2E7F0D; --slate:#4A5068; --lime:#C6F432;
+  --peach:#FFB38A; --butter:#F5E27A; --pistachio:#D4EBA0;
+  --white:#FFFFFF; --hair:#E6E8EF;
+  --sans:"Valley Sans",system-ui,sans-serif; --mono:"Departure Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fog);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:var(--mono);font-weight:400}
+h1,h2{font-weight:500;letter-spacing:-0.045em;line-height:1.02}
+.k{color:var(--kelly)}
+.wrap{max-width:1296px;margin:0 auto;padding:0 var(--pad)}
+.logo{display:block;height:28px;width:auto}
+.tag{font-family:var(--mono);font-size:14px;letter-spacing:0;color:var(--slate)}
+
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;text-decoration:none;letter-spacing:-0.01em}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--kelly);outline-offset:3px}
+.link{font-weight:500;font-size:16px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* 1 HERO — signature: white product card, Departure Mono rows */
+.hero{padding:32px 0 112px}
+.hero header{margin-bottom:104px}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,5vw,72px);margin:20px 0 28px;line-height:1.04}
+.hero h1 span.l{display:block;white-space:nowrap}
+.hero p.lede{font-size:21px;color:var(--slate);max-width:30em;margin-bottom:36px}
+.hero .cta{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.card{background:var(--white);border:1px solid var(--hair);border-radius:16px}
+.call{padding:24px 28px;border-bottom:1px solid var(--hair)}
+.call .path{font-family:var(--mono);font-size:19px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.call .verb{color:var(--kelly)}
+.call ul{margin-top:14px;padding:0;list-style:none;font-size:16px;color:var(--slate)}
+.call li{padding:3px 0}
+.evhead{display:flex;justify-content:space-between;padding:18px 28px 8px;font-size:16px;color:var(--slate)}
+.evhead .mono{font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(11,16,32,.12);display:inline-block}
+.ev{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:20px 28px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:18px}
+.ev:first-of-type{border-top:0}
+.ev .ms{color:var(--slate)}
+.ev small{display:block;font-family:var(--sans);font-size:16px;color:var(--slate);margin-top:2px}
+.ev .name{min-width:0}
+
+/* 2 PROOF — signature: hairline grid on ink */
+.proof{background:var(--ink);color:#fff;padding:112px 0;
+  background-image:linear-gradient(rgba(244,245,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,245,248,.07) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px}
+.proof h2{font-size:clamp(36px,4vw,56px);max-width:17em}
+.proof h2 .g{color:var(--lime)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:88px}
+.stat .big{font-size:clamp(96px,14vw,200px);font-weight:500;letter-spacing:-0.055em;line-height:.9}
+.stat .big .u{font-size:.4em;letter-spacing:-0.03em;margin-left:.08em}
+.stat.growth .big .pc{color:var(--lime)}
+.stat p{margin-top:24px;font-size:20px;color:#fff;max-width:20em}
+.stat p .mono{font-size:16px}
+.stat .sub{font-family:var(--mono);font-size:16px;margin-top:14px;color:var(--fog)}
+.source{margin-bottom:56px;font-family:var(--mono);font-size:14px;color:var(--fog)}
+
+/* 3 COVERAGE — signature: dot-screen gradient field */
+.cover{position:relative;overflow:hidden;padding:128px 0}
+.field{position:absolute;right:0;top:0;bottom:0;width:62%;
+  -webkit-mask-image:radial-gradient(ellipse 62% 66% at 64% 50%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 66% at 64% 50%,#000 40%,transparent 100%)}
+.field .dots{position:absolute;inset:0;
+  -webkit-mask-image:radial-gradient(circle at center,#000 3.4px,transparent 3.9px);
+  mask-image:radial-gradient(circle at center,#000 3.4px,transparent 3.9px);
+  -webkit-mask-size:15px 15px;mask-size:15px 15px}
+.field .grad{position:absolute;inset:-10%;filter:blur(22px);
+  background:
+    radial-gradient(circle at 30% 24%,var(--kelly) 0,var(--kelly) 14%,transparent 42%),
+    radial-gradient(circle at 52% 40%,var(--kelly) 0,transparent 30%),
+    radial-gradient(circle at 84% 30%,var(--peach) 0,var(--peach) 12%,transparent 40%),
+    radial-gradient(circle at 62% 76%,var(--butter) 0,var(--butter) 12%,transparent 40%),
+    radial-gradient(circle at 40% 88%,var(--pistachio) 0,transparent 40%)}
+.cover .wrap{position:relative}
+.cover h2{font-size:clamp(40px,5vw,72px);max-width:11em}
+.cover .rows{margin-top:72px;max-width:560px;border-top:1px solid var(--hair)}
+.row{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--hair)}
+.row .mono{font-size:14px;color:var(--kelly);padding-top:5px}
+.row p{font-size:20px;line-height:1.35}
+.row p span{display:block;color:var(--slate);font-size:16px;margin-top:4px}
+
+/* 4 CLOSE — signature: full deep-kelly band */
+.close{background:var(--kelly);color:#fff;padding:120px 0 56px}
+.close h2{font-size:clamp(52px,7.4vw,112px);max-width:9em}
+.close .cta{margin-top:56px;display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.close .item{min-width:0}
+.close .item .btn{background:var(--ink);color:#fff}
+.close .url{display:block;margin-top:14px;font-family:var(--mono);font-size:16px;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.close .item .link{display:inline-flex;align-items:center;height:48px;color:#fff;border-bottom:1px solid #fff;height:auto;padding:12px 0 8px;text-decoration:none}
+.close footer{margin-top:120px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.close footer .mono{font-size:14px;color:#fff}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  .logo{height:24px}
+  .hero{padding:24px 0 72px}
+  .hero header{margin-bottom:56px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero h1{font-size:44px}
+  .hero h1 span.l{white-space:normal}
+  .hero p.lede{font-size:18px}
+  .call{padding:20px}
+  .call .path{font-size:16px}
+  .evhead{padding:16px 20px 6px}
+  .ev{padding:16px 20px;font-size:16px;gap:8px}
+  .proof{padding:72px 0;background-size:48px 48px}
+  .proof h2{font-size:36px}
+  .source{margin-bottom:36px}
+  .stats{grid-template-columns:1fr;gap:56px;margin-top:56px}
+  .stat .big{font-size:112px}
+  .stat p{font-size:18px}
+  .cover{padding:0 0 72px}
+  .field{position:relative;width:100%;height:240px;margin-bottom:48px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 55% 50%,#000 25%,transparent 100%);
+    mask-image:radial-gradient(ellipse 70% 70% at 55% 50%,#000 25%,transparent 100%)}
+  .cover h2{font-size:38px}
+  .cover .rows{margin-top:40px}
+  .row{grid-template-columns:1fr;gap:6px;padding:18px 0}
+  .row .mono{padding-top:0}
+  .close{padding:72px 0 40px}
+  .close h2{font-size:52px}
+  .close .cta{flex-direction:column;gap:32px;margin-top:40px}
+  .close footer{margin-top:72px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <header><img class="logo" src="brand/logo.svg" alt="Halyard"></header>
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Launched 12 September 2026</span>
+        <h1><span class="l">Refund one line.</span><span class="l"><span class="k">Settled</span> in 82&nbsp;ms.</span></h1>
+        <p class="lede">Refund any line of an invoice, or part of a line, instead of the whole invoice.</p>
+        <div class="cta">
+          <a class="btn" href="https://docs.halyard.dev/refunds">Read the docs</a>
+          <a class="link" href="https://halyard.dev/sales">Talk to sales</a>
+        </div>
+      </div>
+      <div class="card" role="img" aria-label="POST /v1/refunds with an invoice id and line items, followed by webhook events refund.created and refund.settled, 82 ms median">
+        <div class="call">
+          <div class="path"><span class="verb">POST</span><span>/v1/refunds</span></div>
+          <ul><li>invoice id</li><li>line items</li></ul>
+        </div>
+        <div class="evhead"><span>Webhooks</span><span class="mono"><i class="dot"></i>live</span></div>
+        <div class="ev"><i class="dot"></i><span class="name">refund.created</span><span></span></div>
+        <div class="ev"><i class="dot"></i><span class="name">refund.settled<small>median, API call to settled</small></span><span class="ms">82 ms</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROOF -->
+<section class="proof">
+  <div class="wrap">
+    <div class="source">Halyard product data, 30 Sep 2026</div>
+    <h2>Median 82&nbsp;ms to settled. <span class="g">23%</span> of active accounts used it in the first three weeks.</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">82<span class="u">ms</span></div>
+        <p>Median time from API call to <span class="mono">refund.settled</span>.</p>
+        <div class="sub">p95: 410 ms</div>
+      </div>
+      <div class="stat growth">
+        <div class="big">23<span class="pc">%</span></div>
+        <p>of active accounts used partial refunds in the first three weeks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COVERAGE -->
+<section class="cover">
+  <div class="field" aria-hidden="true"><div class="dots"><div class="grad"></div></div></div>
+  <div class="wrap">
+    <h2>Tax and credit notes <span class="k">follow</span> the refund, in 38 currencies.</h2>
+    <div class="rows">
+      <div class="row"><span class="mono">any line</span><p>Refund any line of an invoice.</p></div>
+      <div class="row"><span class="mono">part of a line</span><p>Refund part of a line, not the whole invoice.</p></div>
+      <div class="row"><span class="mono">tax + credit notes</span><p>Recalculated for you, in all 38 currencies Halyard supports.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CLOSE -->
+<section class="close">
+  <div class="wrap">
+    <h2>Included in every plan. No extra fee.</h2>
+    <div class="cta">
+      <div class="item"><a class="btn" href="https://docs.halyard.dev/refunds">Read the docs</a><a class="url" href="https://docs.halyard.dev/refunds">docs.halyard.dev/refunds</a></div>
+      <div class="item"><a class="link" href="https://halyard.dev/sales">Talk to sales</a><a class="url" href="https://halyard.dev/sales">halyard.dev/sales</a></div>
+    </div>
+    <footer>
+      <img class="logo" src="brand/logo-on-dark.svg" alt="Halyard">
+      <span class="mono">Partial refunds · 12 September 2026</span>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>

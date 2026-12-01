@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Halyard metrics review · 7 October 2026</title>
+<meta name="viewport" content="width=1600">
+<style>
+@font-face{font-family:"Valley Sans";src:url(assets/ValleySans-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Valley Sans";src:url(assets/ValleySans-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Valley Sans";src:url(assets/ValleySans-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Departure Mono";src:url(assets/DepartureMono-400.woff2) format("woff2");font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F4F5F8;font-family:"Valley Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body:not(.shot){display:flex;flex-direction:column;align-items:center;gap:48px;padding:48px 0}
+.mono{font-family:"Departure Mono",monospace}
+.sans{font-family:"Valley Sans",sans-serif}
+.slide{position:relative;width:1600px;height:900px;overflow:hidden;flex:none}
+.ink{background-color:#0B1020;
+  background-image:linear-gradient(rgba(244,245,248,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(244,245,248,.06) 1px,transparent 1px);
+  background-size:80px 80px;background-position:-1px -1px}
+.fog{background:#F4F5F8}
+.kelly{background:#2E7F0D}
+.logo{position:absolute;left:80px;top:64px;height:30px}
+.hdr{position:absolute;left:80px;top:156px;width:1440px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:18px;letter-spacing:.02em}
+h1{font-weight:500;font-size:76px;line-height:1.04;letter-spacing:-.045em}
+.sub{margin-top:6px;font-size:24px;line-height:1.35}
+.plot{position:absolute;left:0;top:0}
+.foot{position:absolute;left:80px;right:80px;bottom:40px;display:flex;justify-content:space-between;font-size:15px}
+.card{position:absolute;background:#FFFFFF;border:1px solid #E6E8EF;border-radius:16px;overflow:hidden}
+.cardhead{position:absolute;left:0;right:0;top:0;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 40px;font-size:18px;color:#0B1020;border-bottom:1px solid #E6E8EF}
+.cardhead .mono{font-size:16px;color:#4A5068}
+.rows{position:absolute}
+.row{display:flex;align-items:center;gap:16px;height:44px;font-size:18px;color:#0B1020;border-bottom:1px solid #E6E8EF}
+.row .dot{width:8px;height:8px;border-radius:50%}
+.row .k{flex:1}
+.hit{cursor:default}
+#tip{position:fixed;pointer-events:none;background:#FFFFFF;color:#0B1020;border:1px solid #E6E8EF;border-radius:8px;padding:8px 12px;font:15px "Departure Mono",monospace;display:none;z-index:9;white-space:pre}
+body.shot #tip{display:none!important}
+</style></head>
+<body>
+
+  <section class="slide ink" id="s1" aria-label="Chart 1">
+    <img class="logo" src="assets/logo-on-dark.svg" alt="Halyard">
+    <div class="hdr" style="width:900px"><div class="eyebrow mono" style="color:rgba(244,245,248,.62)">Metrics review · APR–SEP 2026</div>
+    <h1 style="color:#F4F5F8">ARR grew every month, to <span style="color:#C6F432">$8.4M</span></h1>
+    <p class="sub" style="color:rgba(244,245,248,.72)">From $6.1M in April.</p></div>
+    <svg class="plot" viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true"
+      data-chart="arr" data-col="arr_usd" data-base="780" data-top="500" data-max="8400000">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2E7F0D" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#2E7F0D" stop-opacity="0"/></linearGradient></defs>
+      <path d="M120.00,576.67L392.00,563.33L664.00,550.00L936.00,533.33L1208.00,516.67L1480.00,500.00L1480,780L120,780Z" fill="url(#g1)"/>
+      <line x1="120" x2="1480" y1="780" y2="780" stroke="rgba(244,245,248,.28)" stroke-width="1"/>
+      <path class="mark-line" d="M120.00,576.67L392.00,563.33L664.00,550.00L936.00,533.33L1208.00,516.67L1480.00,500.00" fill="none" stroke="#C6F432" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="1480" cy="500" r="7" fill="#C6F432" stroke="#0B1020" stroke-width="2"/>
+      
+    <g class="hit" data-tip="2026-04  arr_usd 6100000">
+      <rect x="60" y="460" width="120" height="360" fill="transparent"/></g>
+    <g class="hit" data-tip="2026-05  arr_usd 6500000">
+      <rect x="332" y="460" width="120" height="360" fill="transparent"/></g>
+    <g class="hit" data-tip="2026-06  arr_usd 6900000">
+      <rect x="604" y="460" width="120" height="360" fill="transparent"/></g>
+    <g class="hit" data-tip="2026-07  arr_usd 7400000">
+      <rect x="876" y="460" width="120" height="360" fill="transparent"/></g>
+    <g class="hit" data-tip="2026-08  arr_usd 7900000">
+      <rect x="1148" y="460" width="120" height="360" fill="transparent"/></g>
+    <g class="hit" data-tip="2026-09  arr_usd 8400000">
+      <rect x="1420" y="460" width="120" height="360" fill="transparent"/></g>
+    <text x="120" y="820" text-anchor="start"
+      class="mono" font-size="18" fill="rgba(244,245,248,.62)">APR 6.1M</text>
+    <text x="392" y="820" text-anchor="middle"
+      class="mono" font-size="18" fill="rgba(244,245,248,.62)">MAY 6.5M</text>
+    <text x="664" y="820" text-anchor="middle"
+      class="mono" font-size="18" fill="rgba(244,245,248,.62)">JUN 6.9M</text>
+    <text x="936" y="820" text-anchor="middle"
+      class="mono" font-size="18" fill="rgba(244,245,248,.62)">JUL 7.4M</text>
+    <text x="1208" y="820" text-anchor="middle"
+      class="mono" font-size="18" fill="rgba(244,245,248,.62)">AUG 7.9M</text>
+    <text x="1480" y="820" text-anchor="end"
+      class="mono" font-size="18" fill="#C6F432">SEP 8.4M</text>
+    </svg>
+    <div class="foot mono" style="color:rgba(244,245,248,.62)"><span>Source: metrics.csv · Halyard finance export and product data, 30 Sep 2026</span><span>01</span></div>
+  </section>
+
+  <section class="slide fog" id="s2" aria-label="Chart 2">
+    <img class="logo" src="assets/logo.svg" alt="Halyard">
+    <div class="hdr" style="width:700px"><div class="eyebrow mono" style="color:#4A5068">Metrics review · APR–SEP 2026</div>
+    <h1 style="color:#0B1020">Logo churn rose <span style="color:#2E7F0D">every</span> month, to 1.4%</h1>
+    <p class="sub" style="color:#4A5068">From 0.9% in April.</p></div>
+    <div class="card" style="left:840px;top:156px;width:680px;height:664px">
+      <div class="cardhead"><span class="sans">Logo churn</span><span class="mono">logo_churn_pct</span></div>
+      <svg viewBox="0 0 680 380" width="680" height="380" style="position:absolute;left:0;top:0" aria-hidden="true"
+        data-chart="churn" data-col="logo_churn_pct" data-base="330" data-top="120" data-max="1.4">
+        <line x1="40" x2="640" y1="330" y2="330" stroke="#E6E8EF" stroke-width="1"/>
+        <g class="hit" data-tip="2026-04  logo_churn_pct 0.9">
+      <rect x="40" y="90" width="100" height="270" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-04" data-y="195" d="M62,330V199Q62,195 66,195H114Q118,195 118,199V330Z" fill="#0B1020"/>
+      
+      <text x="90" y="358" text-anchor="middle" class="mono" font-size="15" fill="#4A5068">APR</text></g><g class="hit" data-tip="2026-05  logo_churn_pct 1.0">
+      <rect x="140" y="90" width="100" height="270" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-05" data-y="180" d="M162,330V184Q162,180 166,180H214Q218,180 218,184V330Z" fill="#0B1020"/>
+      
+      <text x="190" y="358" text-anchor="middle" class="mono" font-size="15" fill="#4A5068">MAY</text></g><g class="hit" data-tip="2026-06  logo_churn_pct 1.1">
+      <rect x="240" y="90" width="100" height="270" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-06" data-y="164.99999999999997" d="M262,330V168.99999999999997Q262,164.99999999999997 266,164.99999999999997H314Q318,164.99999999999997 318,168.99999999999997V330Z" fill="#0B1020"/>
+      
+      <text x="290" y="358" text-anchor="middle" class="mono" font-size="15" fill="#4A5068">JUN</text></g><g class="hit" data-tip="2026-07  logo_churn_pct 1.2">
+      <rect x="340" y="90" width="100" height="270" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-07" data-y="150" d="M362,330V154Q362,150 366,150H414Q418,150 418,154V330Z" fill="#0B1020"/>
+      
+      <text x="390" y="358" text-anchor="middle" class="mono" font-size="15" fill="#4A5068">JUL</text></g><g class="hit" data-tip="2026-08  logo_churn_pct 1.3">
+      <rect x="440" y="90" width="100" height="270" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-08" data-y="134.99999999999997" d="M462,330V138.99999999999997Q462,134.99999999999997 466,134.99999999999997H514Q518,134.99999999999997 518,138.99999999999997V330Z" fill="#0B1020"/>
+      
+      <text x="490" y="358" text-anchor="middle" class="mono" font-size="15" fill="#4A5068">AUG</text></g><g class="hit" data-tip="2026-09  logo_churn_pct 1.4">
+      <rect x="540" y="90" width="100" height="270" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-09" data-y="120" d="M562,330V124Q562,120 566,120H614Q618,120 618,124V330Z" fill="#2E7F0D"/>
+      <text x="590" y="108" text-anchor="middle" class="mono" font-size="16" fill="#0B1020">1.4%</text>
+      <text x="590" y="358" text-anchor="middle" class="mono" font-size="15" fill="#4A5068">SEP</text></g>
+      </svg>
+      <div class="rows mono" style="left:40px;right:40px;top:386px"><div class="row">
+      <span class="dot" style="background:#0B1020"></span>
+      <span class="k">2026-04</span><span class="v" style="color:#0B1020">0.9%</span></div><div class="row">
+      <span class="dot" style="background:#0B1020"></span>
+      <span class="k">2026-05</span><span class="v" style="color:#0B1020">1.0%</span></div><div class="row">
+      <span class="dot" style="background:#0B1020"></span>
+      <span class="k">2026-06</span><span class="v" style="color:#0B1020">1.1%</span></div><div class="row">
+      <span class="dot" style="background:#0B1020"></span>
+      <span class="k">2026-07</span><span class="v" style="color:#0B1020">1.2%</span></div><div class="row">
+      <span class="dot" style="background:#0B1020"></span>
+      <span class="k">2026-08</span><span class="v" style="color:#0B1020">1.3%</span></div><div class="row" style="border-bottom:0">
+      <span class="dot" style="background:#2E7F0D"></span>
+      <span class="k">2026-09</span><span class="v" style="color:#2E7F0D">1.4%</span></div></div>
+    </div>
+    <div class="foot mono" style="color:#4A5068"><span>Source: metrics.csv · Halyard finance export and product data, 30 Sep 2026</span><span>02</span></div>
+  </section>
+
+  <section class="slide kelly" id="s3" aria-label="Chart 3">
+    <img class="logo" src="assets/logo-on-dark.svg" alt="Halyard">
+    <div class="hdr" style="width:1040px"><div class="eyebrow mono" style="color:#FFFFFF">Metrics review · APR–SEP 2026</div>
+    <h1 style="color:#FFFFFF">Partial refunds reached 23% adoption in September</h1>
+    <p class="sub" style="color:#FFFFFF">Launched 12 Sep. Earlier months have no data.</p></div>
+    <svg class="plot" viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true"
+      data-chart="refunds" data-col="partial_refunds_adoption_pct" data-base="780" data-top="340" data-max="100">
+      <line x1="120" x2="1480" y1="780" y2="780" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+      <g class="hit" data-tip="2026-04  partial_refunds_adoption_pct (blank)">
+        <rect x="119.99999999999999" y="340" width="226.66666666666666" height="490" fill="transparent"/>
+        <text x="233.33333333333331" y="764" text-anchor="middle" class="mono" font-size="22" fill="#FFFFFF">—</text><text x="233.33333333333331" y="820" text-anchor="middle" class="mono" font-size="18" fill="#FFFFFF">APR</text></g><g class="hit" data-tip="2026-05  partial_refunds_adoption_pct (blank)">
+        <rect x="346.6666666666667" y="340" width="226.66666666666666" height="490" fill="transparent"/>
+        <text x="460" y="764" text-anchor="middle" class="mono" font-size="22" fill="#FFFFFF">—</text><text x="460" y="820" text-anchor="middle" class="mono" font-size="18" fill="#FFFFFF">MAY</text></g><g class="hit" data-tip="2026-06  partial_refunds_adoption_pct (blank)">
+        <rect x="573.3333333333333" y="340" width="226.66666666666666" height="490" fill="transparent"/>
+        <text x="686.6666666666666" y="764" text-anchor="middle" class="mono" font-size="22" fill="#FFFFFF">—</text><text x="686.6666666666666" y="820" text-anchor="middle" class="mono" font-size="18" fill="#FFFFFF">JUN</text></g><g class="hit" data-tip="2026-07  partial_refunds_adoption_pct (blank)">
+        <rect x="799.9999999999999" y="340" width="226.66666666666666" height="490" fill="transparent"/>
+        <text x="913.3333333333333" y="764" text-anchor="middle" class="mono" font-size="22" fill="#FFFFFF">—</text><text x="913.3333333333333" y="820" text-anchor="middle" class="mono" font-size="18" fill="#FFFFFF">JUL</text></g><g class="hit" data-tip="2026-08  partial_refunds_adoption_pct (blank)">
+        <rect x="1026.6666666666667" y="340" width="226.66666666666666" height="490" fill="transparent"/>
+        <text x="1140" y="764" text-anchor="middle" class="mono" font-size="22" fill="#FFFFFF">—</text><text x="1140" y="820" text-anchor="middle" class="mono" font-size="18" fill="#FFFFFF">AUG</text></g><g class="hit" data-tip="2026-09  partial_refunds_adoption_pct 23">
+      <rect x="1253.3333333333333" y="340" width="226.66666666666666" height="490" fill="transparent"/>
+      <path class="mark-bar" data-month="2026-09" data-y="678.8" d="M1318.6666666666665,780V682.8Q1318.6666666666665,678.8 1322.6666666666665,678.8H1410.6666666666665Q1414.6666666666665,678.8 1414.6666666666665,682.8V780Z" fill="#FFFFFF"/>
+      <text x="1366.6666666666665" y="658.8" text-anchor="middle" class="sans" font-size="64" font-weight="500" letter-spacing="-2.9" fill="#FFFFFF">23%</text><text x="1366.6666666666665" y="820" text-anchor="middle" class="mono" font-size="18" fill="#FFFFFF">SEP</text></g>
+    </svg>
+    <div class="foot mono" style="color:#FFFFFF"><span>Source: metrics.csv · Halyard finance export and product data, 30 Sep 2026</span><span>03</span></div>
+  </section>
+<div id="tip"></div>
+<script>
+// ?slide=N renders only that slide at 1600x900 for PNG export
+const q = new URLSearchParams(location.search).get('slide');
+if (new URLSearchParams(location.search).get('notext')) { const st = document.createElement('style'); st.textContent = '*{color:transparent!important}text{fill:transparent!important}'; document.head.appendChild(st); }
+if (q) { document.body.classList.add('shot'); document.querySelectorAll('.slide').forEach(s => { if (s.id !== 's' + q) s.remove(); }); }
+// ?audit=1 dumps text boxes/colours and plotted geometry as JSON for build/audit.py
+if (new URLSearchParams(location.search).get('audit')) {
+  const out = { texts: [], charts: [] };
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const t = walk.currentNode, el = t.parentElement, s = t.textContent.trim();
+    if (!s || el.closest('script,#tip,#audit')) continue;
+    const r = document.createRange(); r.selectNodeContents(t); const b = r.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    out.texts.push({ text: s, x: b.left, y: b.top, w: b.width, h: b.height, color: el instanceof SVGElement ? (el.getAttribute('fill')) : cs.color, size: parseFloat(cs.fontSize), family: cs.fontFamily });
+  }
+  document.querySelectorAll('svg[data-chart]').forEach(svg => {
+    const c = { chart: svg.dataset.chart, col: svg.dataset.col, base: +svg.dataset.base, top: +svg.dataset.top, max: +svg.dataset.max, points: [] };
+    const line = svg.querySelector('.mark-line');
+    if (line) (line.getAttribute('d').match(/[-\d.]+,[-\d.]+/g) || []).forEach(p => { const [x, y] = p.split(',').map(Number); c.points.push({ x, y }); });
+    svg.querySelectorAll('.mark-bar').forEach(b => { const bb = b.getBBox(); c.points.push({ x: bb.x + bb.width / 2, y: bb.y, base: bb.y + bb.height, month: b.dataset.month }); });
+    out.charts.push(c);
+  });
+  const pre = document.createElement('pre'); pre.id = 'audit'; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+}
+const tip = document.getElementById('tip');
+document.querySelectorAll('.hit').forEach(g => {
+  g.addEventListener('mousemove', e => { tip.textContent = g.dataset.tip; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  g.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+});
+</script>
+</body></html>

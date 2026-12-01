@@ -1,0 +1,12 @@
+@font-face{font-family:"Valley Sans";font-weight:400;src:url(../brand/fonts/ValleySans-400.woff2) format("woff2")}
+@font-face{font-family:"Valley Sans";font-weight:500;src:url(../brand/fonts/ValleySans-500.woff2) format("woff2")}
+@font-face{font-family:"Valley Sans";font-weight:700;src:url(../brand/fonts/ValleySans-700.woff2) format("woff2")}
+@font-face{font-family:"Departure Mono";font-weight:400;src:url(../brand/fonts/DepartureMono-400.woff2) format("woff2")}
+:root{--fog:#F4F5F8;--ink:#0B1020;--kelly:#2E7F0D;--slate:#4A5068;--hair:#E6E8EF;--peach:#FFB38A;--butter:#F5E27A;--pist:#D4EBA0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden}
+body{font-family:"Valley Sans",sans-serif;font-weight:400;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased}
+h1{font-weight:500;letter-spacing:-0.045em;line-height:1.0}
+h1 em{font-style:normal;color:var(--kelly)}
+.mono{font-family:"Departure Mono",monospace;font-weight:400}
+.logo{display:block;width:auto}

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halyard: Q3 2026 board update</title>
+<style>
+@font-face { font-family: "Valley Sans"; src: url("brand/fonts/ValleySans-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Valley Sans"; src: url("brand/fonts/ValleySans-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Valley Sans"; src: url("brand/fonts/ValleySans-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Departure Mono"; src: url("brand/fonts/DepartureMono-400.woff2") format("woff2"); font-weight: 400; }
+
+:root {
+  --fog: #F4F5F8;
+  --ink: #0B1020;
+  --kelly: #2E7F0D;
+  --slate: #4A5068;
+  --lime: #C6F432;
+  --white: #FFFFFF;
+  --hairline: #E6E8EF;
+  --pad: 96px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #E9E9E6; }
+body { font-family: "Valley Sans", sans-serif; font-weight: 400; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.deck { display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; }
+body.single .deck { padding: 0; gap: 0; }
+body.single .slide { display: none; }
+body.single .slide.on { display: block; }
+
+.slide {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--fog); color: var(--ink);
+}
+.slide.ink { background: var(--ink); color: var(--fog); }
+.slide.kelly { background: var(--kelly); color: var(--white); }
+
+/* chrome: logo, kicker, footer */
+.top { position: absolute; left: var(--pad); right: var(--pad); top: 80px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+.top img { height: 36px; display: block; }
+.mono { font-family: "Departure Mono", monospace; font-weight: 400; letter-spacing: 0; }
+.top .mono, .foot .mono { font-size: 24px; color: var(--slate); }
+.ink .top .mono, .ink .foot .mono { color: rgba(244,245,248,.55); }
+.kelly .top .mono, .kelly .foot .mono { color: var(--white); }
+.foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 64px; display: flex; justify-content: space-between; z-index: 3; }
+
+.content { position: absolute; inset: 0; padding: 0 var(--pad); z-index: 2; }
+
+.kicker { font-size: 26px; color: var(--slate); margin-bottom: 36px; }
+.ink .kicker { color: rgba(244,245,248,.55); }
+.kelly .kicker { color: var(--white); }
+
+h1 {
+  font-weight: 500; letter-spacing: -0.045em; line-height: 1.02;
+  font-size: 96px;
+}
+h1 .acc { color: var(--kelly); }
+.sub { font-size: 30px; line-height: 1.35; color: var(--slate); margin-top: 40px; max-width: 820px; letter-spacing: -0.01em; }
+.ink .sub { color: rgba(244,245,248,.7); }
+.kelly .sub { color: var(--white); }
+
+/* signature backgrounds */
+canvas.field { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 1; }
+.grid {
+  position: absolute; inset: 0; z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(244,245,248,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244,245,248,.07) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: -1px -1px;
+}
+
+/* white product card */
+.card { background: var(--white); border: 1px solid var(--hairline); border-radius: 16px; padding: 12px 40px; }
+.card .head { display: flex; justify-content: space-between; padding: 22px 0 18px; font-size: 24px; color: var(--slate); border-bottom: 1px solid var(--hairline); }
+.card .row { display: flex; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--hairline); }
+.card .row:last-child { border-bottom: 0; }
+.card .note { font-size: 24px; color: var(--slate); padding: 20px 0 16px; border-top: 1px solid var(--hairline); }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; margin-right: 22px; }
+.dot.live { background: var(--lime); }
+.dot.flat { background: var(--hairline); }
+
+/* ---------- slide 01 ---------- */
+#s1 .content { display: flex; flex-direction: column; justify-content: center; }
+#s1 h1 { font-size: 112px; max-width: 900px; }
+
+/* ---------- slide 02 ---------- */
+#s2 .content { padding-top: 210px; }
+#s2 h1 { font-size: 44px; letter-spacing: -0.02em; margin-top: 18px; color: var(--fog); }
+#s2 .big { font-weight: 500; font-size: 300px; letter-spacing: -0.045em; line-height: 1; }
+#s2 .big span { color: var(--lime); }
+#s2 .cap { font-size: 34px; color: rgba(244,245,248,.7); margin-top: 14px; }
+#s2 svg { position: absolute; left: 0; top: 0; z-index: 2; }
+
+/* ---------- slide 03 / 06 card layouts ---------- */
+.split { display: grid; grid-template-columns: 780px 1fr; gap: 96px; align-items: center; height: 100%; }
+#s3 .card .row .k { width: 230px; font-size: 24px; color: var(--slate); }
+#s3 .card .row .v { flex: 1; font-size: 30px; }
+#s3 .card .row .v .from { color: var(--slate); }
+#s3 .card .row .d { font-size: 24px; color: var(--kelly); }
+
+#s6 .split { grid-template-columns: 820px 1fr; }
+#s6 .row { align-items: flex-start; }
+#s6 .row .tag { width: 110px; font-size: 24px; color: var(--kelly); padding-top: 6px; }
+#s6 .row .t { flex: 1; }
+#s6 .row .t b { display: block; font-weight: 500; font-size: 32px; letter-spacing: -0.02em; }
+#s6 .row .t span { display: block; font-size: 24px; color: var(--slate); margin-top: 8px; }
+#s6 .row .r { text-align: right; font-size: 24px; color: var(--slate); line-height: 1.6; padding-top: 6px; }
+#s6 .row .r em { font-style: normal; color: var(--ink); }
+
+/* ---------- slide 04 / 08 ink statements ---------- */
+.inkstate .content { display: flex; flex-direction: column; justify-content: center; }
+.inkstate h1 { font-size: 88px; max-width: 1400px; }
+.pair { display: flex; align-items: flex-end; gap: 72px; margin-top: 88px; }
+.pair .cell .lab { font-size: 24px; color: rgba(244,245,248,.55); margin-bottom: 14px; }
+.pair .cell .num { font-weight: 500; font-size: 180px; letter-spacing: -0.05em; line-height: .9; }
+.pair .cell.was .num { color: rgba(244,245,248,.4); }
+.pair .arrow { font-size: 64px; color: rgba(244,245,248,.4); padding-bottom: 28px; }
+
+.lines { margin-top: 88px; max-width: 1100px; border-top: 1px solid rgba(244,245,248,.14); }
+.lines .l { display: flex; padding: 26px 0; border-bottom: 1px solid rgba(244,245,248,.14); font-size: 34px; letter-spacing: -0.01em; }
+.lines .l .mono { width: 260px; font-size: 24px; color: rgba(244,245,248,.55); padding-top: 10px; }
+.lines .l .was { color: rgba(244,245,248,.6); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+/* ---------- slide 05 ---------- */
+#s5 .content { display: flex; flex-direction: column; justify-content: center; }
+#s5 h1 { font-size: 112px; max-width: 900px; }
+#s5 .stats { display: flex; gap: 120px; margin-top: 80px; }
+#s5 .stat .num { font-weight: 500; font-size: 88px; letter-spacing: -0.045em; line-height: 1; }
+#s5 .stat .lab { font-size: 28px; color: var(--slate); margin-top: 16px; }
+
+/* ---------- slide 07 / 09 kelly ---------- */
+.kellyslide .content { display: flex; flex-direction: column; justify-content: center; }
+#s7 h1 { font-size: 104px; max-width: 1100px; }
+#s9 h1 { font-size: 88px; max-width: 1200px; }
+.asks { margin-top: 80px; max-width: 1240px; border-top: 1px solid rgba(255,255,255,.3); }
+.asks .a { display: flex; align-items: baseline; padding: 34px 0; border-bottom: 1px solid rgba(255,255,255,.3); }
+.asks .a .n { width: 120px; font-size: 28px; color: var(--white); }
+.asks .a .t { flex: 1; font-size: 40px; font-weight: 500; letter-spacing: -0.025em; }
+.asks .a .r { font-size: 28px; color: var(--white); }
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 01 · Cover · signature: dot-screen gradient field -->
+<section class="slide" id="s1">
+  <canvas class="field" data-field="cover"></canvas>
+  <div class="top"><img src="brand/logo.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Q3 2026 board update</div>
+    <h1>ARR up <span class="acc">22%</span> to $8.4M</h1>
+    <p class="sub">Board meeting, 14 October 2026. Halyard, billing infrastructure for software companies.</p>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">01</span></div>
+</section>
+
+<!-- 02 · Invoices · signature: hairline grid on ink -->
+<section class="slide ink" id="s2">
+  <div class="grid"></div>
+  <div class="top"><img src="brand/logo-on-dark.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Q3 · 2026</div>
+    <div class="big">4.2<span>B</span></div>
+    <h1>invoices sent on Halyard this quarter, in 38 currencies, more each month</h1>
+  </div>
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C6F432" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#C6F432" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- y = 900 - v/1.7 * 180 : Jul 1.1B, Aug 1.4B, Sep 1.7B -->
+    <path d="M96 783.5 L960 751.8 L1824 720 L1824 900 L96 900 Z" fill="url(#fill)"/>
+    <path d="M96 783.5 L960 751.8 L1824 720" fill="none" stroke="#C6F432" stroke-width="3"/>
+    <circle cx="96" cy="783.5" r="7" fill="#C6F432"/>
+    <circle cx="960" cy="751.8" r="7" fill="#C6F432"/>
+    <circle cx="1824" cy="720" r="7" fill="#C6F432"/>
+    <g font-family="Departure Mono" font-size="24" fill="rgba(244,245,248,.7)">
+      <text x="96" y="944">JUL 1.1B</text>
+      <text x="960" y="944" text-anchor="middle">AUG 1.4B</text>
+      <text x="1824" y="944" text-anchor="end">SEP 1.7B</text>
+    </g>
+  </svg>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">02</span></div>
+</section>
+
+<!-- 03 · Customers · signature: white product card with Departure Mono rows -->
+<section class="slide" id="s3">
+  <div class="top"><img src="brand/logo.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="split">
+      <div>
+        <div class="kicker mono">Customers and revenue</div>
+        <h1><span class="acc">1,140</span> paying customers, up from 980</h1>
+      </div>
+      <div class="card mono">
+        <div class="head"><span>Metric</span><span>Q2 → Q3</span></div>
+        <div class="row"><span class="dot live"></span><span class="k">ARR</span><span class="v"><span class="from">$6.9M →</span> $8.4M</span><span class="d">+22%</span></div>
+        <div class="row"><span class="dot live"></span><span class="k">Customers</span><span class="v"><span class="from">980 →</span> 1,140</span></div>
+        <div class="row"><span class="dot flat"></span><span class="k">NRR</span><span class="v">121%</span></div>
+        <div class="row"><span class="dot flat"></span><span class="k">Gross margin</span><span class="v">78%</span></div>
+        <div class="row"><span class="dot live"></span><span class="k">Team</span><span class="v"><span class="from">57 →</span> 64</span></div>
+        <div class="note">Source: Halyard finance export, 30 Sep 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">03</span></div>
+</section>
+
+<!-- 04 · Churn · signature: hairline grid on ink -->
+<section class="slide ink inkstate" id="s4">
+  <div class="grid"></div>
+  <div class="top"><img src="brand/logo-on-dark.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Logo churn</div>
+    <h1>Logo churn rose to 1.4%, mostly accounts under $2k MRR</h1>
+    <div class="pair">
+      <div class="cell was"><div class="lab mono">Q2</div><div class="num">1.1%</div></div>
+      <div class="arrow mono">→</div>
+      <div class="cell"><div class="lab mono">Q3</div><div class="num">1.4%</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">04</span></div>
+</section>
+
+<!-- 05 · Runway · signature: dot-screen gradient field -->
+<section class="slide" id="s5">
+  <canvas class="field" data-field="runway"></canvas>
+  <div class="top"><img src="brand/logo.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Cash</div>
+    <h1><span class="acc">48 months</span> of runway</h1>
+    <div class="stats">
+      <div class="stat"><div class="num">$31M</div><div class="lab">cash in bank</div></div>
+      <div class="stat"><div class="num">$640k</div><div class="lab">net burn per month</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">05</span></div>
+</section>
+
+<!-- 06 · Shipped · signature: white product card with Departure Mono rows -->
+<section class="slide" id="s6">
+  <div class="top"><img src="brand/logo.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="split">
+      <div>
+        <div class="kicker mono">Shipped in Q3</div>
+        <h1>Shipped partial refunds, settling in a median <span class="acc">82&nbsp;ms</span></h1>
+      </div>
+      <div class="card">
+        <div class="head mono"><span>Shipped</span><span>Q3 2026</span></div>
+        <div class="row">
+          <span class="tag mono">API</span>
+          <span class="t"><b>Partial refunds</b><span>Refund any line of an invoice.</span></span>
+          <span class="r mono">12 Sep<br><em>82 ms</em> median</span>
+        </div>
+        <div class="row">
+          <span class="tag mono">Tax</span>
+          <span class="t"><b>GST filing for Singapore</b></span>
+        </div>
+        <div class="row">
+          <span class="tag mono">Dash</span>
+          <span class="t"><b>Dark mode</b><span>In the dashboard.</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">06</span></div>
+</section>
+
+<!-- 07 · Northwind · signature: full deep-kelly slide -->
+<section class="slide kelly kellyslide" id="s7">
+  <canvas class="field" data-field="kelly-a"></canvas>
+  <div class="top"><img src="brand/logo-on-dark.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Enterprise</div>
+    <h1>Signed our first enterprise customer: Northwind Labs</h1>
+    <p class="sub">Starts November.</p>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">07</span></div>
+</section>
+
+<!-- 08 · SOC 2 · signature: hairline grid on ink -->
+<section class="slide ink inkstate" id="s8">
+  <div class="grid"></div>
+  <div class="top"><img src="brand/logo-on-dark.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Missed</div>
+    <h1>SOC 2 Type II report slipped from September to January</h1>
+    <div class="lines">
+      <div class="l"><span class="mono">Planned</span><span class="was">September</span></div>
+      <div class="l"><span class="mono">Now</span><span>January</span></div>
+      <div class="l"><span class="mono">Reason</span><span>Auditor schedule</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">08</span></div>
+</section>
+
+<!-- 09 · Asks · signature: full deep-kelly slide -->
+<section class="slide kelly kellyslide" id="s9">
+  <canvas class="field" data-field="kelly-b"></canvas>
+  <div class="top"><img src="brand/logo-on-dark.svg" alt="Halyard"></div>
+  <div class="content">
+    <div class="kicker mono">Asks for the board</div>
+    <h1>Two asks: a Head of Sales, and two marketplace intros</h1>
+    <div class="asks">
+      <div class="a"><span class="n mono">01</span><span class="t">Approve hiring a Head of Sales</span><span class="r mono">$180k base</span></div>
+      <div class="a"><span class="n mono">02</span><span class="t">Intros to two marketplaces with 100k+ sellers</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">halyard.dev</span><span class="mono">09</span></div>
+</section>
+
+</main>
+
+<script>
+// Single-slide mode for screenshots: deck.html#3 shows only slide 3 at 0,0.
+(function () {
+  const n = parseInt(location.hash.slice(1), 10);
+  if (n) {
+    document.body.classList.add('single');
+    const s = document.getElementById('s' + n);
+    if (s) s.classList.add('on');
+  }
+})();
+
+// The field: a blurred gradient of deep kelly, peach, butter and pistachio,
+// seen through a dot screen of the background colour. As on the board, every dot
+// is the same size; only the colour behind it changes.
+const C = {
+  kelly: [46,127,13], peach: [255,179,138], butter: [245,226,122], pistachio: [212,235,160],
+  fog: [244,245,248]
+};
+const PITCH = 17, DOT_R = 3.6;
+const FIELDS = {
+  // fog slides: cloud sits right and low, bleeding off the edges (board cover)
+  cover: { bg: 'fog', blur: 90, blobs: [
+    { x: 1300, y: 720, r: 270, c: 'kelly',     a: 1 },
+    { x: 1300, y: 720, r: 150, c: 'kelly',     a: 1 },
+    { x: 1840, y: 560, r: 250, c: 'peach',     a: 1 },
+    { x: 1640, y: 1080, r: 240, c: 'butter',   a: 1 },
+    { x: 1460, y: 440, r: 190, c: 'pistachio', a: 0.85 },
+  ] },
+  runway: { bg: 'fog', blur: 90, blobs: [
+    { x: 1430, y: 780, r: 250, c: 'kelly',     a: 1 },
+    { x: 1430, y: 780, r: 140, c: 'kelly',     a: 1 },
+    { x: 1870, y: 520, r: 240, c: 'peach',     a: 1 },
+    { x: 1760, y: 1090, r: 240, c: 'butter',   a: 1 },
+    { x: 1560, y: 430, r: 180, c: 'pistachio', a: 0.85 },
+  ] },
+  // kelly slides: one broad glow across the slide (board "Questions" slide)
+  // glow kept to the right and clear of text and the page number (measured: white text >= 4.5:1)
+  'kelly-a': { bg: 'kelly', blur: 160, blobs: [
+    { x: 1700, y: 260, r: 260, c: 'peach',     a: 0.7 },
+    { x: 1800, y: 560, r: 220, c: 'butter',    a: 0.65 },
+    { x: 1180, y: 1170, r: 230, c: 'pistachio', a: 0.6 },
+  ] },
+  'kelly-b': { bg: 'kelly', blur: 160, blobs: [
+    { x: 1720, y: 180, r: 260, c: 'butter',    a: 0.65 },
+    { x: 1840, y: 540, r: 220, c: 'peach',     a: 0.6 },
+    { x: 1180, y: 1170, r: 230, c: 'pistachio', a: 0.55 },
+  ] },
+};
+
+function gradientLayer(f, W, H, gain) {
+  const g = document.createElement('canvas'); g.width = W; g.height = H;
+  const x = g.getContext('2d');
+  const bg = C[f.bg];
+  x.fillStyle = `rgb(${bg})`; x.fillRect(0, 0, W, H);
+  x.filter = `blur(${f.blur}px)`;
+  for (const bl of f.blobs) {
+    const c = C[bl.c];
+    x.fillStyle = `rgba(${c},${Math.min(1, bl.a * gain)})`;
+    x.beginPath(); x.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2); x.fill();
+  }
+  // dither so the blur doesn't band
+  x.filter = 'none';
+  const img = x.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 3; d[i] += n; d[i+1] += n; d[i+2] += n; }
+  x.putImageData(img, 0, 0);
+  return g;
+}
+
+function dotMask(ctx, W, H) {
+  ctx.beginPath();
+  for (let y = PITCH / 2; y < H + PITCH; y += PITCH)
+    for (let x = PITCH / 2; x < W + PITCH; x += PITCH) { ctx.moveTo(x + DOT_R, y); ctx.arc(x, y, DOT_R, 0, Math.PI * 2); }
+  ctx.clip();
+}
+
+function drawField(cv) {
+  const f = FIELDS[cv.dataset.field];
+  const W = 1920, H = 1080;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = `rgb(${C[f.bg]})`; ctx.fillRect(0, 0, W, H);
+  if (f.bg === 'kelly') {
+    // soft glow everywhere, brighter glow seen through the dots
+    ctx.globalAlpha = 0.75; ctx.drawImage(gradientLayer(f, W, H, 1), 0, 0); ctx.globalAlpha = 1;
+    ctx.save(); dotMask(ctx, W, H); ctx.drawImage(gradientLayer(f, W, H, 1.5), 0, 0); ctx.restore();
+  } else {
+    // fog: only the dots show the gradient; between them is fog
+    ctx.save(); dotMask(ctx, W, H); ctx.drawImage(gradientLayer(f, W, H, 1), 0, 0); ctx.restore();
+  }
+}
+document.querySelectorAll('canvas.field').forEach(drawField);
+</script>
+</body>
+</html>

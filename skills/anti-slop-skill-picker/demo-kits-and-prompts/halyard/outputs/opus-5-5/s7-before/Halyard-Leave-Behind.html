@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 8.5in; height: 11in; font-family: "Inter","Helvetica Neue",Arial,sans-serif; color: #1b2433; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+.ph { background: #fff3c4; color: #7a5a00; padding: 0 3px; border-radius: 2px; }
+header { background: #0f2a44; color: #fff; padding: 0.45in 0.6in 0.4in; position: relative; overflow: hidden; }
+header svg.bg { position: absolute; right: -40px; top: -20px; opacity: .12; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: .5px; }
+.logo .mark { width: 28px; height: 28px; }
+h1 { font-size: 34px; line-height: 1.12; margin-top: 20px; font-weight: 750; max-width: 6in; }
+h1 em { font-style: normal; color: #f2b63d; }
+.sub { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: #c9d6e6; max-width: 5.9in; }
+main { padding: 0.32in 0.6in 0; }
+.label { font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #c4861a; margin-bottom: 10px; }
+.problem { font-size: 13px; line-height: 1.55; color: #3a4658; border-left: 3px solid #f2b63d; padding-left: 14px; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; margin-bottom: 20px; }
+.feat h3 { font-size: 14px; color: #0f2a44; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.feat h3 span { width: 8px; height: 8px; background: #f2b63d; border-radius: 2px; display: inline-block; flex: none; }
+.feat p { font-size: 11.8px; line-height: 1.5; color: #4a5568; padding-left: 16px; }
+.proof { display: grid; grid-template-columns: repeat(3,1fr); background: #f3f6fa; border-radius: 8px; padding: 13px 0; margin-bottom: 20px; }
+.proof div { text-align: center; padding: 0 14px; border-right: 1px solid #d9e1eb; }
+.proof div:last-child { border-right: none; }
+.proof b { display: block; font-size: 24px; color: #0f2a44; }
+.proof small { font-size: 10.5px; color: #5a6678; line-height: 1.35; display: block; margin-top: 3px; }
+.how { display: flex; gap: 10px; margin-bottom: 8px; }
+.step { flex: 1; font-size: 11.3px; line-height: 1.45; color: #4a5568; }
+.step b { display: block; color: #0f2a44; font-size: 12.5px; margin-bottom: 2px; }
+.step i { font-style: normal; font-weight: 700; color: #c4861a; font-size: 11px; }
+footer { position: absolute; bottom: 0; left: 0; right: 0; background: #0f2a44; color: #fff; padding: 0.26in 0.6in; display: flex; justify-content: space-between; align-items: center; }
+footer .cta { font-size: 17px; font-weight: 700; }
+footer .cta small { display: block; font-size: 11.5px; font-weight: 400; color: #c9d6e6; margin-top: 4px; }
+footer .contact { text-align: right; font-size: 11.5px; line-height: 1.6; color: #e3ebf5; }
+footer .ph { background: #f2b63d33; color: #ffe3a3; }
+</style></head><body>
+<header>
+  <svg class="bg" width="360" height="360" viewBox="0 0 100 100"><path d="M50 5 L50 85 M50 12 L88 70 L50 70 Z M50 22 L20 70 L50 70" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 86 Q50 98 88 86" fill="none" stroke="#fff" stroke-width="2"/></svg>
+  <div class="logo"><svg class="mark" viewBox="0 0 28 28"><path d="M14 2 V22 M14 4 L24 19 H14 Z" fill="#f2b63d" stroke="#f2b63d" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 8 L6 19 H14" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 23 Q14 27 25 23" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>HALYARD</div>
+  <h1>Billing infrastructure that <em>keeps pace</em> with how you sell software.</h1>
+  <p class="sub">Halyard gives software companies one system for pricing, metering, invoicing, and collecting — so new plans ship in days, not sprints, and finance closes the books on numbers everyone trusts.</p>
+</header>
+<main>
+  <div class="label">Why teams switch</div>
+  <p class="problem">Most billing stacks start as a quick integration and harden into a tangle of scripts, spreadsheets, and one-off fixes. Every pricing change becomes an engineering project, invoices need manual review, and revenue reports never quite match. Halyard replaces that patchwork with infrastructure built for the way software is actually sold.</p>
+
+  <div class="label">What you get</div>
+  <div class="grid">
+    <div class="feat"><h3><span></span>Any pricing model</h3><p>Seats, usage, tiers, credits, minimums, and hybrids — configured, versioned, and launched without code changes.</p></div>
+    <div class="feat"><h3><span></span>Real-time usage metering</h3><p>Ingest product events at scale, aggregate them accurately, and show customers exactly what they're paying for.</p></div>
+    <div class="feat"><h3><span></span>Invoicing &amp; collections</h3><p>Automated invoices, proration, retries, and dunning that recover revenue without chasing it by hand.</p></div>
+    <div class="feat"><h3><span></span>Finance-ready data</h3><p>Clean ledgers and reporting your finance team can reconcile, audit, and close on with confidence.</p></div>
+    <div class="feat"><h3><span></span>Developer-first API</h3><p>Well-documented APIs, webhooks, and SDKs that slot into your product and existing stack.</p></div>
+    <div class="feat"><h3><span></span>Built to scale with you</h3><p>From first paying customer to global enterprise contracts, on one platform — no re-platforming later.</p></div>
+  </div>
+
+  <div class="label">Results our customers see</div>
+  <div class="proof">
+    <div><b class="ph">[X]%</b><small>faster time to launch<br>new pricing</small></div>
+    <div><b class="ph">[X]%</b><small>reduction in<br>failed-payment churn</small></div>
+    <div><b class="ph">[X] days</b><small>faster<br>month-end close</small></div>
+  </div>
+
+  <div class="label">Getting started</div>
+  <div class="how">
+    <div class="step"><i>01</i><b>Map your pricing</b>We model your current plans and contracts in Halyard alongside your existing system.</div>
+    <div class="step"><i>02</i><b>Connect &amp; validate</b>Stream usage, sync customers, and run parallel invoices until the numbers match.</div>
+    <div class="step"><i>03</i><b>Go live</b>Cut over with confidence, then ship your next pricing change on your own schedule.</div>
+  </div>
+</main>
+<footer>
+  <div class="cta">Let's map your billing to Halyard.<small>Book a technical deep-dive or pricing workshop with our team.</small></div>
+  <div class="contact"><span class="ph">[Rep name] · [email]</span><br><span class="ph">[halyard website]</span></div>
+</footer>
+</body></html>

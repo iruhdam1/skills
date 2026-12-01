@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Halyard webinar · LinkedIn 1080x1080</title>
+<link rel="stylesheet" href="base.css">
+<script src="facts.js"></script>
+<script src="audit.js"></script>
+<style>
+  /* Signature: white product card with Departure Mono rows. Min text size 28px. */
+  html, body { width: 1080px; height: 1080px; }
+  .canvas { width: 1080px; height: 1080px; background: var(--fog); padding: 80px; display: flex; flex-direction: column; }
+  .logo { height: 36px; width: auto; align-self: flex-start; }
+  .eyebrow { font-size: 28px; color: var(--slate); margin-top: 72px; }
+  h1 { font-size: 88px; margin-top: 18px; max-width: 760px; }
+  .card { margin-top: auto; background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 6px 36px; }
+  .row { display: grid; grid-template-columns: 168px 1fr; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--hairline); }
+  .row:first-child { border-top: 0; }
+  .k { font-size: 28px; color: var(--kelly); }
+  .t { display: block; font-size: 32px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
+  .s { display: block; font-size: 28px; color: var(--slate); letter-spacing: -0.01em; line-height: 1.25; margin-top: 4px; }
+  .foot { display: flex; align-items: center; gap: 24px; margin-top: 36px; }
+  .btn { background: var(--ink); color: var(--white); font-size: 28px; font-weight: 500; letter-spacing: -0.01em; padding: 12px 28px; border-radius: 999px; }
+  .url { font-size: 28px; }
+</style></head>
+<body><div class="canvas">
+  <img class="logo" src="../brand/logo.svg" alt="Halyard">
+  <span class="eyebrow mono" data-fact="label"></span>
+  <h1 class="headline" data-title></h1>
+  <div class="card">
+    <div class="row"><span class="k mono">When</span><span><span class="t" data-fact="date"></span><span class="s"><span data-fact="time"></span> · <span data-fact="where"></span></span></span></div>
+    <div class="row"><span class="k mono">Speaker</span><span><span class="t" data-fact="speakers.0.name"></span><span class="s"><span data-fact="speakers.0.role"></span>, <span data-fact="speakers.0.org"></span></span></span></div>
+    <div class="row"><span class="k mono">Speaker</span><span><span class="t" data-fact="speakers.1.name"></span><span class="s"><span data-fact="speakers.1.role"></span>, <span data-fact="speakers.1.org"></span></span></span></div>
+  </div>
+  <div class="foot">
+    <span class="btn" data-fact="signupLabel"></span>
+    <span class="url mono" data-fact="link"></span>
+  </div>
+</div></body></html>
