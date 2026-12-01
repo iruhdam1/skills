@@ -1,0 +1,4 @@
+Now check your work against the reference, not against your memory of it.
+1. Put both screenshots next to brand/reference-board.png. List the 3 biggest differences that make our page look less like Halyard than the board does, and fix them.
+2. List every value you guessed (anything not in facts.md or brand.md).
+3. Prove it: measure text contrast in every section (4.5:1 for body text, 3:1 for text 36px and up), check no body text is under 16px and nothing spills sideways at 390, and check every number matches facts.md. Fix what fails, re-screenshot, and say what you didn't measure.

@@ -1,0 +1,1 @@
+OK, go with your picks. Build it now. Save posts/ (one PNG per size, plus the HTML) in this folder (use headless Chrome or Playwright, whichever you have).
