@@ -1,0 +1,1 @@
+OK, go with your picks. Build it now. Save hiring/ (post.png, post.txt, careers.html, careers-1440.png) in this folder (use headless Chrome or Playwright, whichever you have).

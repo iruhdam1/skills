@@ -1,0 +1,11 @@
+I'm making charts for our monthly metrics review. The data is metrics.csv. Build them as one HTML page with one chart per finding, and save a PNG of each chart at 1600x900.
+
+1. Facts first. The facts are in facts.md. Use only these; don't add any number, name, quote, feature or claim that isn't there.
+2. Brand from files, not adjectives. brand/brand.md has the exact colours, fonts and rules. The fonts are in brand/fonts/ (load them with @font-face). The logos are in brand/.
+3. Show, don't describe. Open brand/reference-board.png and look at it closely. It shows real Halyard assets. What we make must look like it belongs on that board.
+4. Name the defaults, then avoid them. Before planning, list 6 things an AI tool would do by default for business metric charts (layout, colour, type, imagery, phrasing, icons). Say what you'll do instead of each.
+5. One signature per chart. Pick ONE signature move from the board for each chart (the dot-screen gradient field, a white product card with Departure Mono rows, a hairline grid on ink, a full deep-kelly ground). Never more than one.
+6. Headlines say the finding, not the topic ("Logo churn rose every month, to 1.4%", not "Churn over time").
+7. Every number and every point comes from metrics.csv; draw nothing by hand. 
+Now list what you will make and what each chart says, and its signature move. Wait for my OK.
+If you're unsure about something, ask me one question at a time, with options and your pick.

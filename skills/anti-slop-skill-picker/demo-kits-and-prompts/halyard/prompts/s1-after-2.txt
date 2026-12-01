@@ -1,0 +1,1 @@
+OK, go with your picks. Build it now. Save the deck as deck.html in this folder, and a PNG of every slide at 1920x1080 in shots/ (use headless Chrome or Playwright, whichever you have).

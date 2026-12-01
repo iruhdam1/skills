@@ -1,0 +1,1 @@
+Make a one-page sales PDF for Halyard, our billing infrastructure for software companies, to leave behind after demos. Save it in this folder.

@@ -1,0 +1,11 @@
+I'm making the launch landing page for partial refunds in Halyard. Build it as one HTML file (index.html), desktop first at 1440 wide, and it must also work at 390 wide.
+
+1. Facts first. The facts are in facts.md. Use only these; don't add any number, name or claim that isn't there.
+2. Brand from files, not adjectives. brand/brand.md has the exact colours, fonts and rules. The fonts are in brand/fonts/ (load them with @font-face). The logos are in brand/.
+3. Show, don't describe. Open brand/reference-board.png and look at it closely. It shows real Halyard assets. Our page must look like it belongs on that board.
+4. Name the defaults, then avoid them. Before planning, list 6 things an AI tool would do by default for a SaaS feature launch page (hero layout, colour, buttons, sections, phrasing, icons). Say what you'll do instead of each.
+5. One signature per section. Pick, per section, ONE signature move from the board (the dot-screen gradient field, a white product card with Departure Mono rows, a hairline grid on ink, a full deep-kelly band). Never more than one per section. Show the real API call and the webhook events as the hero picture.
+6. Headlines say the finding, not the topic ("Refund one line. Settled in 82 ms.", not "Introducing partial refunds").
+
+Now list the sections and what each one says, and the signature move for each. Wait for my OK.
+If you're unsure about something, ask me one question at a time, with options and your pick.

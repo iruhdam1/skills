@@ -1,0 +1,1 @@
+OK, go with your picks. Build it now. Save it as index.html in this folder, and full-page screenshots at 1440 and 390 wide in shots/ (use headless Chrome or Playwright, whichever you have).

@@ -1,0 +1,5 @@
+One more pass, on the hero only (the first 900px at 1440 wide). Right now it is correct but quiet: next to a generic AI launch page it would lose at a glance.
+1. Make the hero the strongest screen of the page. Use the reference board's boldest moves at full scale: the dot-screen gradient field filling most of the hero, and the white live event card large and in front of it, showing the real call and the refund.created / refund.settled events with 82 ms.
+2. Keep it one idea: the headline, one line under it, two calls to action, the card. Nothing else. No new facts.
+3. Keep every brand rule (colours, fonts, white text only on green, lime only for live).
+4. Re-screenshot at 1440 and 390 into shots/, compare the hero with brand/reference-board.png, and say in 3 lines what changed and what you didn't measure.

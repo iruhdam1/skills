@@ -1,0 +1,11 @@
+I'm making our Q3 board update deck for Halyard. Build it as one HTML file, one 1920x1080 slide per section, so each slide can be screenshotted.
+
+1. Facts first. The facts are in facts.md. Use only these; don't add any number, name or claim that isn't there.
+2. Brand from files, not adjectives. brand/brand.md has the exact colours, fonts and rules. The fonts are in brand/fonts/ (load them with @font-face). The logos are in brand/.
+3. Show, don't describe. Open brand/reference-board.png and look at it closely. It shows real Halyard assets. Our deck must look like it belongs on that board.
+4. Name the defaults, then avoid them. Before planning, list 6 things an AI tool would do by default for a board deck (layout, colour, chart style, phrasing, icons). Say what you'll do instead of each.
+5. One signature per slide. Pick, per slide, ONE signature move from the board (the dot-screen gradient field, a white product card with Departure Mono rows, a hairline grid on ink, a full deep-kelly slide). Never more than one per slide.
+6. Headlines say the finding, not the topic ("ARR up 22% to $8.4M", not "Financials").
+
+Now list the slides and what each one says, and the signature move for each. Wait for my OK.
+If you're unsure about something, ask me one question at a time, with options and your pick.

@@ -1,0 +1,11 @@
+I'm making promo graphics for our webinar: a LinkedIn post 1080x1080, an email header 1200x400 and an Instagram story 1080x1920. Build each as an HTML page at its exact size and save a PNG of each.
+
+1. Facts first. The facts are in facts.md. Use only these; don't add any number, name, quote, feature or claim that isn't there.
+2. Brand from files, not adjectives. brand/brand.md has the exact colours, fonts and rules. The fonts are in brand/fonts/ (load them with @font-face). The logos are in brand/.
+3. Show, don't describe. Open brand/reference-board.png and look at it closely. It shows real Halyard assets. What we make must look like it belongs on that board.
+4. Name the defaults, then avoid them. Before planning, list 6 things an AI tool would do by default for a webinar promo graphic (layout, colour, type, imagery, phrasing, icons). Say what you'll do instead of each.
+5. One signature per piece. Pick ONE signature move from the board for each piece (the dot-screen gradient field, a white product card with Departure Mono rows, a hairline grid on ink, a full deep-kelly ground). Never more than one.
+6. Headlines say the finding, not the topic ("Refunds without the spreadsheet", not "Join our webinar!").
+7. Use one facts list for every piece, so the title, date, time and link match exactly. No photos or illustrations of the speakers: set their names as type. 
+Now list what you will make and what each piece says, and its signature move. Wait for my OK.
+If you're unsure about something, ask me one question at a time, with options and your pick.
