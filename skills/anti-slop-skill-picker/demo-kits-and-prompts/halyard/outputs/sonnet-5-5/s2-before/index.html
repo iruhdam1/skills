@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial refunds in Halyard — Refund exactly what you owe</title>
+<meta name="description" content="Halyard now supports partial refunds. Refund any amount, line item, or prorated period, with revenue, tax, and ledgers kept in sync automatically.">
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --line:#223050; --text:#e8edf7; --muted:#9aa8c4;
+    --accent:#5eead4; --accent2:#7aa2ff; --ink:#06201c;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font-weight:700;letter-spacing:.02em;font-size:1.15rem}
+  .logo span{color:var(--accent)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+  .btn.primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost:hover{border-color:var(--muted)}
+  .hero{padding:72px 0 56px;text-align:center}
+  .tag{display:inline-block;font-size:.8rem;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--accent);margin-bottom:22px}
+  h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.1;letter-spacing:-.02em;max-width:800px;margin:0 auto 20px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:1.15rem;max-width:620px;margin:0 auto 32px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  section{padding:56px 0}
+  h2{font-size:1.9rem;letter-spacing:-.01em;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card h3{font-size:1.05rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .num{color:var(--accent);font-weight:700;font-size:.85rem;margin-bottom:10px;display:block}
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}}
+  pre{background:#070c18;border:1px solid var(--line);border-radius:14px;padding:22px;overflow:auto;font:13.5px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#cfd8ee}
+  .k{color:var(--accent2)}.s{color:var(--accent)}.c{color:#66749a}
+  .invoice{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .invoice h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .row:last-child{border:0}
+  .neg{color:var(--accent)}
+  .total{font-weight:700}
+  .note{font-size:.8rem;color:var(--muted);margin-top:12px}
+  .final{text-align:center;background:linear-gradient(160deg,#122040,#0f2a30);border:1px solid var(--line);border-radius:20px;padding:56px 24px;margin:32px 0 64px}
+  .final p{color:var(--muted);margin:0 auto 26px;max-width:520px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Halyard<span>.</span></div>
+    <a class="btn ghost" href="#start">Read the docs</a>
+  </nav>
+
+  <header class="hero">
+    <span class="tag">New · Partial refunds</span>
+    <h1>Refund exactly what you owe. <em>Nothing more.</em></h1>
+    <p class="lead">Halyard now supports partial refunds: any amount, any line item, any billing period. Revenue, tax, and your ledger stay correct automatically.</p>
+    <div class="cta">
+      <a class="btn primary" href="#start">Get started</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Full refunds are a blunt instrument.</h2>
+    <p class="sub">A customer was down for two days, used one seat less, or was double-billed for an add-on. Refunding the whole invoice and re-billing the rest creates noisy records and angry customers. Partial refunds fix the exact amount.</p>
+    <div class="grid">
+      <div class="card"><span class="num">01</span><h3>Any amount</h3><p>Refund a fixed amount or a percentage, up to the remaining refundable balance on a charge.</p></div>
+      <div class="card"><span class="num">02</span><h3>Line-item precision</h3><p>Target specific line items, such as a seat, an add-on, or a usage overage, and leave the rest untouched.</p></div>
+      <div class="card"><span class="num">03</span><h3>Prorated credit</h3><p>Refund the unused portion of a billing period when a customer downgrades or cancels mid-cycle.</p></div>
+      <div class="card"><span class="num">04</span><h3>Tax stays right</h3><p>Tax is adjusted in proportion to the refunded amount, so your filings reflect what actually happened.</p></div>
+      <div class="card"><span class="num">05</span><h3>Ledger in sync</h3><p>Every refund posts balanced entries and updates recognized revenue and MRR reporting.</p></div>
+      <div class="card"><span class="num">06</span><h3>Multiple, safely</h3><p>Issue several partial refunds against one charge. Idempotency keys prevent accidental duplicates.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>One call. Fully accounted for.</h2>
+    <p class="sub">Refund a single line item from an invoice and see the downstream effect.</p>
+    <div class="demo">
+<pre><span class="c">// Illustrative example. See docs for the exact API.</span>
+<span class="k">POST</span> /v1/refunds
+{
+  <span class="s">"invoice"</span>: <span class="s">"inv_1042"</span>,
+  <span class="s">"line_items"</span>: [
+    { <span class="s">"id"</span>: <span class="s">"li_addon"</span>, <span class="s">"amount"</span>: 4000 }
+  ],
+  <span class="s">"reason"</span>: <span class="s">"service_credit"</span>,
+  <span class="s">"idempotency_key"</span>: <span class="s">"refund-inv_1042-1"</span>
+}</pre>
+      <div class="invoice">
+        <h3>Invoice inv_1042</h3>
+        <div class="row"><span>Team plan (10 seats)</span><span>$500.00</span></div>
+        <div class="row"><span>Analytics add-on</span><span>$40.00</span></div>
+        <div class="row"><span>Partial refund: add-on</span><span class="neg">−$40.00</span></div>
+        <div class="row total"><span>Net charged</span><span>$500.00</span></div>
+        <p class="note">Example figures for illustration only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is this available on all plans?</summary><p>Contact us or check your dashboard for availability on your plan.</p></details>
+    <details><summary>Can I refund more than once on the same charge?</summary><p>Yes. You can issue multiple partial refunds until the charge's refundable balance reaches zero.</p></details>
+    <details><summary>Do partial refunds affect revenue reporting?</summary><p>Yes. Recognized revenue and related metrics are adjusted automatically when a refund is issued.</p></details>
+    <details><summary>Can customers be notified automatically?</summary><p>You can choose whether to send a refund confirmation when you issue the refund.</p></details>
+  </section>
+
+  <div class="final" id="start">
+    <h2>Start issuing partial refunds today.</h2>
+    <p>Available now in Halyard, in the dashboard and through the API.</p>
+    <div class="cta">
+      <a class="btn primary" href="#">Open the dashboard</a>
+      <a class="btn ghost" href="#">Read the docs</a>
+    </div>
+  </div>
+
+  <footer><span>© Halyard. Billing infrastructure for software companies.</span><span>Privacy · Terms · Status</span></footer>
+</div>
+</body>
+</html>

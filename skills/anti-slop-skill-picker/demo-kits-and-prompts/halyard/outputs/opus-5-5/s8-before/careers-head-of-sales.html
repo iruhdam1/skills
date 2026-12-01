@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Head of Sales — Careers at Halyard</title>
+  <meta name="description" content="Halyard is hiring a Head of Sales to build and lead our go-to-market team. Billing infrastructure for software companies." />
+  <style>
+    :root {
+      --navy: #0f1e33;
+      --ink: #1d2a3a;
+      --muted: #5b6b7f;
+      --line: #e3e8ef;
+      --bg: #f7f9fb;
+      --accent: #1f6feb;
+      --accent-dark: #1858c0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.65;
+      font-size: 17px;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    header.nav { border-bottom: 1px solid var(--line); }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; font-size: 20px; color: var(--navy); text-decoration: none; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    header.nav nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 24px; }
+
+    .hero { background: var(--navy); color: #fff; padding: 72px 0 64px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; color: #8fb3ff; font-weight: 600; }
+    .hero h1 { font-size: 44px; line-height: 1.15; letter-spacing: -0.02em; margin: 12px 0 16px; }
+    .hero p.lede { font-size: 19px; color: #c9d4e3; max-width: 600px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 32px; }
+    .chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #e6ecf5; }
+
+    .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 8px; font-size: 16px; }
+    .btn:hover { background: var(--accent-dark); }
+
+    main section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    main section:last-of-type { border-bottom: none; }
+    h2 { font-size: 26px; letter-spacing: -0.01em; color: var(--navy); margin-bottom: 16px; }
+    p + p { margin-top: 14px; }
+    ul.list { list-style: none; margin-top: 8px; }
+    ul.list li { position: relative; padding-left: 26px; margin: 12px 0; }
+    ul.list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+    ul.list li strong { color: var(--navy); }
+
+    .timeline { display: grid; gap: 16px; margin-top: 8px; }
+    .timeline div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+    .timeline h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+
+    ol.process { counter-reset: step; list-style: none; margin-top: 8px; }
+    ol.process li { counter-increment: step; position: relative; padding-left: 44px; margin: 16px 0; }
+    ol.process li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; }
+
+    .apply { background: var(--bg); text-align: center; padding: 64px 0; }
+    .apply h2 { margin-bottom: 10px; }
+    .apply p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+
+    .note { font-size: 15px; color: var(--muted); }
+    footer { padding: 32px 0; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 34px; }
+      header.nav nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="/">Halyard<span>.</span></a>
+      <nav>
+        <a href="/">Product</a>
+        <a href="/about">About</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Careers · Go-to-Market</div>
+      <h1>Head of Sales</h1>
+      <p class="lede">Build and lead the team that brings Halyard's billing infrastructure to software companies everywhere.</p>
+      <div class="meta">
+        <span class="chip">📍 [Location / Remote policy]</span>
+        <span class="chip">💼 Full-time</span>
+        <span class="chip">💰 [Salary range] + equity</span>
+        <span class="chip">↗ Reports to [CEO / Co-founder]</span>
+      </div>
+      <a class="btn" href="#apply">Apply for this role</a>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>About Halyard</h2>
+        <p>Every software company eventually hits the same wall: pricing gets more ambitious than the billing system can handle. Usage-based plans, seat true-ups, annual contracts with mid-term upgrades, multi-currency invoicing, revenue recognition — and it all ends up held together with spreadsheets, scripts, and a brave engineer.</p>
+        <p>Halyard is the billing infrastructure that replaces all of that. We give software companies one system to launch any pricing model, bill accurately, and close the books with confidence — so finance, product, and engineering teams can stop fighting their billing stack and get back to growing the business.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The role</h2>
+        <p>We're hiring our first Head of Sales. You'll own revenue and build the sales function from the ground up — the team, the process, the playbook, and the culture. This is a hands-on leadership role: you'll be closing deals yourself while hiring the people who will close them alongside you.</p>
+        <p>You'll work directly with the founders and have real influence over how Halyard goes to market, from who we sell to and how we price, to what we build next.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What you'll do</h2>
+        <ul class="list">
+          <li><strong>Own the number.</strong> Pipeline, forecasting, and hitting revenue targets — with clear, honest reporting to the leadership team and board.</li>
+          <li><strong>Build the team.</strong> Hire, onboard, and lead Account Executives, Solutions Engineers, and SDRs. Set the bar for talent and how we work.</li>
+          <li><strong>Design the sales motion.</strong> Define our process from first conversation to signed contract for a multi-stakeholder sale spanning finance, product, and engineering.</li>
+          <li><strong>Close strategic deals.</strong> Personally lead our most important opportunities, especially early on.</li>
+          <li><strong>Shape pricing and positioning.</strong> Partner with the founders and marketing on packaging, pricing, messaging, and ideal customer profile.</li>
+          <li><strong>Be the voice of the customer.</strong> Bring what you hear in the field straight back to product and engineering.</li>
+          <li><strong>Put the systems in place.</strong> CRM, sales stages, deal reviews, and compensation plans that will scale as we grow.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What we're looking for</h2>
+        <ul class="list">
+          <li>[X]+ years selling B2B software, with a track record of meeting or beating quota.</li>
+          <li>Experience building or scaling a sales team at an early-stage company — not just inheriting one.</li>
+          <li>Comfort selling technical products to technical and financial buyers, often in the same deal. You can talk ARR and ASC 606 with a CFO, then talk APIs and webhooks with a VP of Engineering.</li>
+          <li>A clear, repeatable way of running deals and forecasting accurately.</li>
+          <li>The drive to do the work yourself when needed — prospecting, demos, negotiations, all of it.</li>
+          <li>Excellent written and verbal communication.</li>
+        </ul>
+        <h2 style="margin-top:32px;">Nice to have</h2>
+        <ul class="list">
+          <li>Experience selling billing, payments, fintech, or developer infrastructure.</li>
+          <li>Experience taking a team from first hire through a meaningful revenue milestone.</li>
+          <li>A network of software founders, finance leaders, or RevOps leaders.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Your first year</h2>
+        <div class="timeline">
+          <div>
+            <h3>First 30 days</h3>
+            <p>Get deep on the product, our customers, and the market. Sit in on every sales conversation you can, review the pipeline, and learn why customers buy — and why they don't.</p>
+          </div>
+          <div>
+            <h3>First 90 days</h3>
+            <p>Close your first deals. Put a defined sales process, forecasting cadence, and CRM hygiene in place. Begin hiring your first team members.</p>
+          </div>
+          <div>
+            <h3>First year</h3>
+            <p>Lead a team hitting its targets with a repeatable playbook. Have a clear plan for the next stage of growth and the hires it will take.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What we offer</h2>
+        <ul class="list">
+          <li>Competitive base salary of <strong>[salary range]</strong> plus variable compensation of <strong>[OTE / variable details]</strong>.</li>
+          <li>Meaningful equity — you'll be an owner in what you help build.</li>
+          <li>[Health, dental, and vision coverage]</li>
+          <li>[Time off policy]</li>
+          <li>[Remote / office setup and equipment budget]</li>
+          <li>[Learning and development budget]</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Our hiring process</h2>
+        <ol class="process">
+          <li><strong>Intro call</strong> with [name / role] — 30 minutes to get to know each other.</li>
+          <li><strong>Founder conversation</strong> about your experience building teams and the go-to-market approach.</li>
+          <li><strong>Working session</strong> — walk us through how you'd approach selling Halyard: ICP, motion, and first hires.</li>
+          <li><strong>Meet the team</strong> across product, engineering, and finance.</li>
+          <li><strong>References and offer.</strong></li>
+        </ol>
+        <p class="note">We aim to move quickly and keep you updated at every stage.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="apply" id="apply">
+    <div class="wrap">
+      <h2>Interested?</h2>
+      <p>Send us your resume or LinkedIn profile and a few lines on the sales team you're proudest of building. Don't meet every requirement? Apply anyway — we care more about what you can do than ticking boxes.</p>
+      <a class="btn" href="mailto:[careers@yourdomain.com]?subject=Head%20of%20Sales">Apply now</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Halyard is an equal opportunity employer. We welcome applicants of every background and do not discriminate on the basis of race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, veteran status, or any other protected characteristic.</p>
+      <p style="margin-top:12px;">© 2026 Halyard</p>
+    </div>
+  </footer>
+
+</body>
+</html>

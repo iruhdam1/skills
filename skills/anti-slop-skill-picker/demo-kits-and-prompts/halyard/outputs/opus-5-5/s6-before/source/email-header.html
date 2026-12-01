@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>:root{--w:1200px;--h:400px}
+.sheet{left:620px;top:-10px;grid-template-columns:40px repeat(7,130px);grid-auto-rows:40px;font-size:14px;opacity:.7;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 50%,rgba(11,27,43,0) 80%)}
+.logo{position:absolute;left:64px;top:48px;font-size:30px}
+.eyebrow{position:absolute;left:64px;top:132px;font-size:18px}
+h1{position:absolute;left:64px;top:170px;width:640px;font-size:76px}
+.card{right:64px;top:54px;width:380px;padding:24px 26px;transform:rotate(1.5deg)}
+.card .top{font-size:12px}.pill{font-size:13px;padding:5px 11px}
+.card .cust{font-size:22px;margin-top:16px}.card .plan{font-size:14px;margin-top:3px}
+.card .amt{font-size:44px;margin:10px 0 8px}.row{font-size:15px;padding:8px 0}
+.row:nth-child(n+3){display:none}.rows .row:nth-child(2){border-bottom:0}
+</style></head><body><div class="sheet"><div class="hd"></div><div class="hd">A</div><div class="hd">B</div><div class="hd">C</div><div class="hd">D</div><div class="hd">E</div><div class="hd">F</div><div class="hd">G</div><div class="hd">1</div><div>credit?</div><div class="err">#REF!</div><div>1,240.00</div><div>Q3 rev rec</div><div>=E9-G9</div><div>-1,240.00</div><div>-1,240.00</div><div class="hd">2</div><div>1,240.00</div><div>Q3 rev rec</div><div class="err">#N/A</div><div></div><div></div><div>Q3 rev rec</div><div class="err">#N/A</div><div class="hd">3</div><div>credit?</div><div>credit?</div><div>Q3 rev rec</div><div>99.20</div><div>Q3 rev rec</div><div></div><div>1,240.00</div><div class="hd">4</div><div></div><div></div><div></div><div>1,240.00</div><div>=IF(C3>0,…</div><div class="err">#DIV/0!</div><div class="err">#N/A</div><div class="hd">5</div><div></div><div></div><div>Q3 rev rec</div><div>check w/ eng</div><div></div><div></div><div>-1,240.00</div><div class="hd">6</div><div>tax adj</div><div>=IF(C3>0,…</div><div>check w/ eng</div><div>-1,240.00</div><div></div><div></div><div></div>
+</div><div class="fade"></div>
+<div class="logo"><svg viewBox="0 0 24 28" fill="none"><path d="M5 2v24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4l14 6-14 6z" fill="#FF5A36"/></svg>
+Halyard</div>
+<div class="eyebrow"><span class="dot"></span>Live webinar</div>
+<h1>Refunds without the <span class="strike">spreadsheet</span></h1>
+<div class="card"><div class="top"><span class="id">REFUND · INV-20418</span><span class="pill"><i></i>Refunded</span></div>
+<div class="cust">Northwind Analytics</div><div class="plan">Pro plan · annual → downgraded mid-cycle</div>
+<div class="amt">$1,339.20</div>
+<div class="rows">
+<div class="row"><span>Prorated credit</span><b>$1,240.00</b></div>
+<div class="row"><span>Tax reversed</span><b>$99.20</b></div>
+<div class="row"><span>Credit note</span><span class="check">✓ Sent</span></div>
+<div class="row"><span>Revenue schedule</span><span class="check">✓ Adjusted</span></div>
+</div>
+</div></body></html>

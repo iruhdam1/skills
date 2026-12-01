@@ -1,0 +1,15 @@
+@font-face{font-family:"Valley Sans";src:url(../brand/fonts/ValleySans-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Valley Sans";src:url(../brand/fonts/ValleySans-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Valley Sans";src:url(../brand/fonts/ValleySans-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Departure Mono";src:url(../brand/fonts/DepartureMono-400.woff2) format("woff2");font-weight:400}
+:root{--fog:#F4F5F8;--ink:#0B1020;--kelly:#2E7F0D;--slate:#4A5068;--white:#FFFFFF;--hair:#E6E8EF;--lime:#C6F432;
+  --peach:#FFB38A;--butter:#F5E27A;--pista:#D4EBA0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden}
+body{font-family:"Valley Sans";font-weight:400;-webkit-font-smoothing:antialiased}
+.post{position:relative;overflow:hidden}
+.mono{font-family:"Departure Mono";font-weight:400;letter-spacing:0}
+h1{font-weight:500;letter-spacing:-0.045em;line-height:1.02}
+.accent{color:var(--kelly)}
+.logo{display:block}
+.pill{display:inline-block;border-radius:999px;font-weight:500;letter-spacing:-0.01em}

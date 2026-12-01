@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Halyard</title>
+<style>
+@font-face{font-family:"Valley Sans";font-weight:400;src:url(brand/fonts/ValleySans-400.woff2) format("woff2")}
+@font-face{font-family:"Valley Sans";font-weight:500;src:url(brand/fonts/ValleySans-500.woff2) format("woff2")}
+@font-face{font-family:"Valley Sans";font-weight:700;src:url(brand/fonts/ValleySans-700.woff2) format("woff2")}
+@font-face{font-family:"Departure Mono";font-weight:400;src:url(brand/fonts/DepartureMono-400.woff2) format("woff2")}
+@page{size:210mm 297mm;margin:0}
+:root{--fog:#F4F5F8;--ink:#0B1020;--kelly:#2E7F0D;--slate:#4A5068;--lime:#C6F432;--hair:#E6E8EF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;background:var(--fog)}
+body{font-family:"Valley Sans",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:10mm;display:flex;flex-direction:column;gap:4mm;overflow:hidden;position:relative}
+.mono{font-family:"Departure Mono",monospace}
+h1,h2,.big{font-weight:500;letter-spacing:-0.045em}
+.k{color:var(--kelly)}
+section{position:relative;overflow:hidden;z-index:1}
+
+/* 1 hero: dot-screen field */
+.hero{height:72mm;flex:none;overflow:visible}
+.hero .logo{height:7mm;position:relative;z-index:2;display:block}
+.field,.screen,.screen2{position:absolute;top:-20mm;right:-20mm;width:200mm;height:130mm;z-index:0;
+  -webkit-mask-image:radial-gradient(ellipse 68% 68% at 76% 38%,#000 22%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 78% 34%,#000 22%,transparent 100%)}
+.field{background:
+   radial-gradient(46mm 38mm at 74% 33%,#2E7F0D 0,transparent 100%),
+   radial-gradient(38mm 32mm at 52% 52%,#D4EBA0 0,transparent 100%),
+   radial-gradient(38mm 32mm at 70% 72%,#F5E27A 0,transparent 100%),
+   radial-gradient(44mm 36mm at 94% 58%,#FFB38A 0,transparent 100%);
+  filter:blur(5mm)}
+.screen{background:radial-gradient(circle at center,transparent 0.62mm,var(--fog) 0.82mm);background-size:2.1mm 2.1mm}
+.screen2{background:radial-gradient(circle at center,transparent 0.3mm,var(--fog) 0.5mm);background-size:2.1mm 2.1mm;
+  -webkit-mask-image:radial-gradient(ellipse 68% 68% at 76% 38%,transparent 35%,#000 85%);mask-image:radial-gradient(ellipse 62% 62% at 78% 34%,transparent 35%,#000 85%)}
+.hero .logo,.hero h1,.hero p{z-index:2}
+.hero h1{position:absolute;left:0;bottom:9mm;width:118mm;font-size:11.4mm;line-height:1.02}
+.hero p{position:absolute;left:0;bottom:0;font-size:3.6mm;color:var(--slate)}
+
+/* 2 card */
+.what{height:92mm;overflow:visible;flex:none;display:grid;grid-template-columns:1fr 92mm;gap:10mm;align-items:center}
+.what h2{font-size:9.6mm;line-height:1.04}
+.card{background:#fff;border:0.26mm solid var(--hair);border-radius:16px;overflow:hidden}
+.card .hd{display:flex;justify-content:space-between;padding:3.2mm 5mm;border-bottom:0.26mm solid var(--hair);font-size:3.2mm;color:var(--slate)}
+.row{display:grid;grid-template-columns:9mm 1fr;padding:2.7mm 5mm;border-bottom:0.26mm solid var(--hair);align-items:baseline}
+.row:last-child{border-bottom:0}
+.row .n{font-size:3.2mm;color:var(--kelly)}
+.row b{display:block;font-weight:500;font-size:3.9mm;letter-spacing:-0.02em}
+.row span{font-size:3.2mm;color:var(--slate)}
+
+/* 3 ink + hairline grid */
+.proof{height:64mm;flex:none;background:var(--ink);color:#fff;padding:8mm;
+  background-image:linear-gradient(rgba(255,255,255,.06) 0.2mm,transparent 0.2mm),linear-gradient(90deg,rgba(255,255,255,.06) 0.2mm,transparent 0.2mm);
+  background-size:8mm 8mm;display:grid;grid-template-columns:1fr 78mm;gap:8mm}
+.proof .tag{font-size:3.2mm;color:#c9cddb}
+.big{font-size:38mm;line-height:.9;margin-top:4mm}
+.big i{font-style:normal;color:var(--lime)}
+.proof h2{font-size:3.8mm;line-height:1.3;margin-top:5mm;font-weight:400;letter-spacing:-0.01em;color:#c9cddb}
+.right{display:flex;flex-direction:column;justify-content:flex-end;gap:7mm}
+.cust b{display:block;font-weight:500;font-size:8mm;letter-spacing:-0.045em;line-height:1}
+.cust span{font-size:3.4mm;color:#c9cddb}
+.q{border-top:0.26mm solid rgba(255,255,255,.25);padding-top:5mm}
+.q p{font-size:4.2mm;line-height:1.25;letter-spacing:-0.02em}
+.q small{display:block;margin-top:3mm;font-size:3.2mm;color:#c9cddb}
+
+/* 4 kelly */
+.price{flex:1;background:var(--kelly);color:#fff;padding:8mm;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8mm}
+.price img{height:6mm;width:auto;display:block;align-self:flex-start}
+.price .l{display:flex;flex-direction:column;height:100%;justify-content:space-between}
+.price h2{font-size:7.6mm;line-height:1.02;white-space:nowrap}
+.price .c{font-size:3.6mm;line-height:1.7;text-align:right}
+</style></head>
+<body><div class="page">
+<div class="field"></div><div class="screen"></div><div class="screen2"></div>
+
+<section class="hero">
+    <img class="logo" src="brand/logo.svg" alt="Halyard">
+  <h1><span class="k">One API</span> for invoices, refunds and tax, in 38 currencies</h1>
+  <p>Halyard is billing infrastructure for software companies.</p>
+</section>
+
+<section class="what">
+  <h2>Partial refunds and <span class="k">GST</span> for Singapore are in the same API</h2>
+  <div class="card">
+    <div class="hd mono"><span>Halyard</span><span>One API</span></div>
+    <div class="row"><span class="n mono">01</span><div><b>Invoices</b><span>One API, 38 currencies</span></div></div>
+    <div class="row"><span class="n mono">02</span><div><b>Payments</b><span>Same API</span></div></div>
+    <div class="row"><span class="n mono">03</span><div><b>Partial refunds</b><span>Refund part of an invoice</span></div></div>
+    <div class="row"><span class="n mono">04</span><div><b>Tax filing</b><span>Including GST for Singapore</span></div></div>
+    <div class="row"><span class="n mono">05</span><div><b>Revenue reports</b><span>Same API</span></div></div>
+  </div>
+</section>
+
+<section class="proof">
+  <div>
+    <div class="tag mono">Q3 · 2026</div>
+    <div class="big">4.2<i>B</i></div>
+    <h2>invoices sent on Halyard in Q3 2026</h2>
+  </div>
+  <div class="right">
+    <div class="cust"><b>1,140</b><span>paying customers (30 Sep 2026)</span></div>
+    <div class="q"><p>“We shipped refunds in an afternoon. The tax just came out right.”</p>
+    <small>Dana Okoye, staff engineer, Northwind Labs</small></div>
+  </div>
+</section>
+
+<section class="price">
+  <div class="l">
+    <img src="brand/logo-on-dark.svg" alt="Halyard">
+    <h2>0.6% per invoice paid. No setup fee.</h2>
+  </div>
+  <div class="c mono">sales@halyard.dev<br>halyard.dev/sales</div>
+</section>
+
+</div></body></html>

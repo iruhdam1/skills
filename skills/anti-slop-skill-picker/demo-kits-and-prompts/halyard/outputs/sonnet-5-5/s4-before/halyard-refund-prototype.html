@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halyard – Issue refund (prototype)</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#fff; --line:#e3e6eb; --text:#16202e; --muted:#667085;
+    --brand:#1f4fd8; --brand-d:#173ea9; --brand-l:#eaf0ff;
+    --danger:#b42318; --danger-l:#fef3f2; --ok:#067647; --ok-l:#ecfdf3; --warn:#93370d; --warn-l:#fffaeb;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+  aside{background:#101828;color:#cbd2de;padding:20px 14px}
+  .logo{display:flex;gap:8px;align-items:center;color:#fff;font-weight:700;font-size:17px;margin:0 8px 24px}
+  .logo i{width:22px;height:22px;border-radius:6px;background:var(--brand);display:inline-block}
+  aside a{display:block;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;margin-bottom:2px}
+  aside a.on{background:#1d2939;color:#fff}
+  main{padding:24px 32px 80px;max-width:1100px}
+  .crumbs{color:var(--muted);font-size:13px;margin-bottom:6px}
+  .crumbs a{color:var(--brand);text-decoration:none;cursor:pointer}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+  .card h2{font-size:15px;margin:0 0 12px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+  .row .k{color:var(--muted)}
+  .badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--ok-l);color:var(--ok)}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:block;position:relative}
+  .opt:hover{border-color:#b4c3ee}
+  .opt.sel{border-color:var(--brand);background:var(--brand-l);box-shadow:0 0 0 1px var(--brand)}
+  .opt input{position:absolute;opacity:0}
+  .opt b{display:block}
+  .opt span{color:var(--muted);font-size:13px}
+  label.f{display:block;font-weight:600;margin:16px 0 6px}
+  .hint{color:var(--muted);font-size:13px;margin-top:4px}
+  .err{color:var(--danger);font-size:13px;margin-top:4px;display:none}
+  .invalid .err{display:block}
+  .invalid input{border-color:var(--danger)}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid #cfd4dc;border-radius:8px;background:#fff}
+  input:focus,select:focus,textarea:focus,button:focus-visible,.opt:focus-within{outline:2px solid var(--brand);outline-offset:1px}
+  .money{position:relative}
+  .money em{position:absolute;left:11px;top:9px;font-style:normal;color:var(--muted)}
+  .money input{padding-left:24px}
+  .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+  .chk input{margin-top:4px}
+  .chk small{display:block;color:var(--muted)}
+  .btn{border:1px solid #cfd4dc;background:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
+  .btn:hover{background:#f9fafb}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-d)}
+  .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .actions{display:flex;gap:10px;justify-content:flex-end}
+  .sum .row{border-bottom:1px dashed var(--line)}
+  .sum .row.total{font-weight:700;font-size:16px;border:0;padding-top:12px}
+  .sticky{position:sticky;top:20px}
+  .note{background:var(--warn-l);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:12px;display:none}
+  .note.show{display:block}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:13px}
+  th{color:var(--muted);font-weight:600}
+  td.r,th.r{text-align:right}
+  .scrim{position:fixed;inset:0;background:rgba(16,24,40,.55);display:none;align-items:center;justify-content:center;z-index:10}
+  .scrim.show{display:flex}
+  .modal{background:#fff;border-radius:12px;padding:24px;width:min(440px,92vw)}
+  .modal h3{margin:0 0 8px;font-size:17px}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .hide{display:none!important}
+  .success{text-align:center;padding:32px 20px}
+  .success .tick{width:52px;height:52px;border-radius:50%;background:var(--ok-l);color:var(--ok);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .tl{list-style:none;margin:16px 0 0;padding:0;text-align:left}
+  .tl li{padding:6px 0 6px 22px;position:relative}
+  .tl li:before{content:"";position:absolute;left:4px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+  .tl li.pending{color:var(--muted)}
+  .tl li.pending:before{background:#d0d5dd}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#101828;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:20}
+  .toast.show{display:block}
+  .proto{position:fixed;right:12px;bottom:12px;background:#101828;color:#fff;font-size:12px;padding:6px 10px;border-radius:99px;opacity:.85}
+  .proto a{color:#9db6ff;cursor:pointer;margin-left:8px}
+  @media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.grid{grid-template-columns:1fr}.opts{grid-template-columns:1fr}main{padding:16px}.sticky{position:static}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><i></i>Halyard</div>
+    <a href="#" onclick="return false">Home</a>
+    <a href="#" onclick="return false">Customers</a>
+    <a href="#" class="on" onclick="return false">Payments</a>
+    <a href="#" onclick="return false">Invoices</a>
+    <a href="#" onclick="return false">Subscriptions</a>
+    <a href="#" onclick="return false">Reports</a>
+    <a href="#" onclick="return false">Settings</a>
+  </aside>
+
+  <main>
+    <section id="formView">
+      <div class="crumbs"><a onclick="toast('Prototype: navigation is not wired up')">Payments</a> › <a onclick="toast('Prototype: navigation is not wired up')">pay_8KQ2M41X</a> › Refund</div>
+      <h1>Issue a refund</h1>
+      <p class="sub">Refund all or part of this payment. Refunds can't be undone once submitted.</p>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Payment</h2>
+            <div class="row"><span class="k">Customer</span><span><b>Northwind Analytics</b> · billing@northwind.io</span></div>
+            <div class="row"><span class="k">Invoice</span><span>INV-2026-0412 · Team plan, Nov 2026</span></div>
+            <div class="row"><span class="k">Paid</span><span>Nov 3, 2026 · Visa •••• 4242</span></div>
+            <div class="row"><span class="k">Amount paid</span><span><b>$1,200.00</b> <span class="badge">Succeeded</span></span></div>
+            <div class="row"><span class="k">Already refunded</span><span>$200.00</span></div>
+            <div class="row"><span class="k">Available to refund</span><span><b>$1,000.00</b></span></div>
+          </div>
+
+          <div class="card">
+            <h2>Refund details</h2>
+            <div class="opts" role="radiogroup" aria-label="Refund type">
+              <label class="opt sel" id="optFull"><input type="radio" name="type" value="full" checked><b>Full remaining</b><span>Refund $1,000.00</span></label>
+              <label class="opt" id="optPart"><input type="radio" name="type" value="partial"><b>Partial</b><span>Enter a custom amount</span></label>
+            </div>
+            <div id="amtWrap" class="hide">
+              <label class="f" for="amt">Amount</label>
+              <div class="money"><em>$</em><input id="amt" type="number" step="0.01" min="0" placeholder="0.00" inputmode="decimal"></div>
+              <div class="err" id="amtErr"></div>
+              <div class="hint">Up to $1,000.00 available.</div>
+            </div>
+
+            <div id="reasonWrap">
+              <label class="f" for="reason">Reason</label>
+              <select id="reason">
+                <option value="">Select a reason…</option>
+                <option>Customer request</option>
+                <option>Duplicate charge</option>
+                <option>Service outage / SLA credit</option>
+                <option>Billing error</option>
+                <option>Suspected fraud</option>
+                <option>Other</option>
+              </select>
+              <div class="err" id="reasonErr">Choose a reason. It's recorded for audit and reporting.</div>
+            </div>
+
+            <label class="f" for="memo">Internal note <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+            <textarea id="memo" rows="3" placeholder="Only visible to your team"></textarea>
+          </div>
+
+          <div class="card">
+            <h2>Options</h2>
+            <label class="chk"><input type="checkbox" id="notify" checked><span>Email customer a refund receipt<small>Sent to billing@northwind.io</small></span></label>
+            <label class="chk"><input type="checkbox" id="cancel"><span>Cancel subscription at period end<small>Team plan · renews Dec 3, 2026</small></span></label>
+            <label class="chk"><input type="checkbox" id="credit"><span>Issue as account credit instead of card refund<small>Applied to the next invoice; no card settlement delay</small></span></label>
+            <div class="note" id="fullNote">Refunding the full remaining balance will mark this invoice as <b>Void – refunded</b>.</div>
+          </div>
+        </div>
+
+        <div class="sticky">
+          <div class="card sum">
+            <h2>Summary</h2>
+            <div class="row"><span class="k">Refund amount</span><span id="sAmt">$1,000.00</span></div>
+            <div class="row"><span class="k">Destination</span><span id="sDest">Visa •••• 4242</span></div>
+            <div class="row"><span class="k">Arrives</span><span id="sEta">5–10 business days</span></div>
+            <div class="row"><span class="k">Processing fees</span><span>Not returned</span></div>
+            <div class="row total"><span>Customer receives</span><span id="sTotal">$1,000.00</span></div>
+            <div style="height:14px"></div>
+            <div class="actions" style="flex-direction:column">
+              <button class="btn primary" id="reviewBtn">Review refund</button>
+              <button class="btn" onclick="toast('Prototype: would return to payment')">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doneView" class="hide">
+      <div class="crumbs"><a onclick="toast('Prototype: navigation is not wired up')">Payments</a> › pay_8KQ2M41X › Refund</div>
+      <div class="card success" style="max-width:560px;margin:24px auto 16px">
+        <div class="tick">✓</div>
+        <h1>Refund submitted</h1>
+        <p class="sub" id="doneMsg"></p>
+        <div class="row"><span class="k">Refund ID</span><span id="refId"></span></div>
+        <div class="row"><span class="k">Amount</span><span id="doneAmt"></span></div>
+        <div class="row"><span class="k">Reason</span><span id="doneReason"></span></div>
+        <ul class="tl" id="tl"></ul>
+        <div class="actions" style="justify-content:center;margin-top:22px">
+          <button class="btn" onclick="resetAll()">Issue another refund</button>
+          <button class="btn primary" onclick="toast('Prototype: would open payment')">Back to payment</button>
+        </div>
+      </div>
+      <div class="card" style="max-width:560px;margin:0 auto">
+        <h2>Refund history for this payment</h2>
+        <table><thead><tr><th>Date</th><th>ID</th><th>Reason</th><th class="r">Amount</th></tr></thead>
+        <tbody id="hist"><tr><td>Nov 12, 2026</td><td>re_1AB77XQ2</td><td>Billing error</td><td class="r">$200.00</td></tr></tbody></table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="modal">
+    <h3 id="mt">Confirm refund</h3>
+    <p id="mBody" style="margin:0 0 16px;color:var(--muted)"></p>
+    <div class="actions">
+      <button class="btn" id="mBack">Go back</button>
+      <button class="btn danger" id="mGo">Refund</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="proto">Clickable prototype · mock data <a onclick="resetAll()">Reset</a></div>
+
+<script>
+const AVAIL = 1000;
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function type(){ return document.querySelector('input[name=type]:checked').value; }
+function amount(){ return type()==='full' ? AVAIL : parseFloat($('amt').value); }
+
+function amountError(){
+  if(type()==='full') return '';
+  const v = parseFloat($('amt').value);
+  if(isNaN(v) || v<=0) return 'Enter an amount greater than $0.00.';
+  if(v>AVAIL) return 'Amount exceeds the ' + fmt(AVAIL) + ' available to refund.';
+  return '';
+}
+
+function update(){
+  const t = type(), a = amount(), valid = !isNaN(a) && a>0 && a<=AVAIL;
+  $('optFull').classList.toggle('sel', t==='full');
+  $('optPart').classList.toggle('sel', t==='partial');
+  $('amtWrap').classList.toggle('hide', t==='full');
+  $('sAmt').textContent = $('sTotal').textContent = valid ? fmt(a) : '—';
+  const credit = $('credit').checked;
+  $('sDest').textContent = credit ? 'Account credit' : 'Visa •••• 4242';
+  $('sEta').textContent = credit ? 'Immediately' : '5–10 business days';
+  $('fullNote').classList.toggle('show', valid && a===AVAIL);
+}
+
+document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',()=>{
+  $('amtWrap').classList.remove('invalid'); update();
+  if(type()==='partial') $('amt').focus();
+}));
+$('amt').addEventListener('input',()=>{ $('amtWrap').classList.remove('invalid'); update(); });
+$('reason').addEventListener('change',()=>$('reasonWrap').classList.remove('invalid'));
+$('credit').addEventListener('change',update);
+
+$('reviewBtn').addEventListener('click',()=>{
+  let ok = true;
+  const ae = amountError();
+  if(ae){ $('amtErr').textContent = ae; $('amtWrap').classList.add('invalid'); $('amt').focus(); ok=false; }
+  if(!$('reason').value){ $('reasonWrap').classList.add('invalid'); if(ok) $('reason').focus(); ok=false; }
+  if(!ok) return;
+  const a = amount(), dest = $('credit').checked ? 'as account credit to Northwind Analytics' : 'to Visa •••• 4242';
+  $('mBody').textContent = 'You are refunding ' + fmt(a) + ' ' + dest + '. This can’t be undone.' +
+    ($('cancel').checked ? ' Their subscription will also be set to cancel on Dec 3, 2026.' : '');
+  $('mGo').textContent = 'Refund ' + fmt(a);
+  $('scrim').classList.add('show'); $('mGo').focus();
+});
+
+$('mBack').onclick = () => $('scrim').classList.remove('show');
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('mGo').disabled) $('scrim').classList.remove('show'); });
+
+$('mGo').addEventListener('click',()=>{
+  const btn = $('mGo'); btn.disabled = true; $('mBack').disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Processing…';
+  setTimeout(()=>{
+    btn.disabled = false; $('mBack').disabled = false; $('scrim').classList.remove('show');
+    const a = amount(), credit = $('credit').checked;
+    const id = 're_' + Math.random().toString(36).slice(2,10).toUpperCase();
+    $('refId').textContent = id;
+    $('doneAmt').textContent = fmt(a);
+    $('doneReason').textContent = $('reason').value;
+    $('doneMsg').textContent = credit ? 'The credit has been added to the customer’s account.' : 'The customer should see it on their card in 5–10 business days.';
+    const steps = [['Refund created',false],[credit?'Credit applied to balance':'Sent to card network',false]];
+    if($('notify').checked) steps.push(['Receipt emailed to billing@northwind.io',false]);
+    if($('cancel').checked) steps.push(['Subscription set to cancel Dec 3, 2026',false]);
+    if(!credit) steps.push(['Funds arrive in 5–10 business days',true]);
+    $('tl').innerHTML = steps.map(s=>`<li class="${s[1]?'pending':''}">${s[0]}</li>`).join('');
+    $('hist').insertAdjacentHTML('afterbegin',`<tr><td>Dec 1, 2026</td><td>${id}</td><td>${$('reason').value}</td><td class="r">${fmt(a)}</td></tr>`);
+    $('formView').classList.add('hide'); $('doneView').classList.remove('hide'); window.scrollTo(0,0);
+  },1200);
+  btn.dataset.busy = 1;
+});
+
+function resetAll(){
+  $('scrim').classList.remove('show');
+  $('doneView').classList.add('hide'); $('formView').classList.remove('hide');
+  document.querySelector('input[name=type][value=full]').checked = true;
+  $('amt').value=''; $('reason').value=''; $('memo').value='';
+  $('notify').checked=true; $('cancel').checked=false; $('credit').checked=false;
+  $('amtWrap').classList.remove('invalid'); $('reasonWrap').classList.remove('invalid');
+  update(); window.scrollTo(0,0);
+}
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2200); }
+update();
+</script>
+</body>
+</html>

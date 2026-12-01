@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halyard — Our first Head of Sales (LinkedIn 1080×1080)</title>
+<style>
+  @font-face { font-family: "Valley Sans"; src: url("../brand/fonts/ValleySans-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Valley Sans"; src: url("../brand/fonts/ValleySans-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Departure Mono"; src: url("../brand/fonts/DepartureMono-400.woff2") format("woff2"); font-weight: 400; }
+
+  :root {
+    --fog: #F4F5F8; --ink: #0B1020; --kelly: #2E7F0D; --slate: #4A5068;
+    --white: #FFFFFF; --hairline: #E6E8EF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; }
+  body {
+    background: var(--fog); color: var(--ink);
+    font-family: "Valley Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    width: 1080px; height: 1080px; padding: 72px 72px 64px;
+    display: flex; flex-direction: column;
+  }
+  .logo { height: 34px; width: auto; display: block; align-self: flex-start; }
+  .mono { font-family: "Departure Mono", monospace; }
+
+  /* Scale taken from the board's post tile: headline line pitch ≈ 7.5% of tile width */
+  h1 {
+    margin-top: 92px;
+    font-weight: 500; font-size: 82px; line-height: 1.0; letter-spacing: -0.045em;
+  }
+  h1 em { font-style: normal; color: var(--kelly); }
+  .lede {
+    margin-top: 26px; max-width: 560px;
+    font-size: 27px; line-height: 1.4; color: var(--slate);
+  }
+
+  /* The one signature: white card with Departure Mono rows (board: ~70% of tile width, sits low) */
+  .card {
+    margin-top: auto; width: 760px; flex-shrink: 0;
+    background: var(--white); border: 1px solid var(--hairline); border-radius: 16px;
+    padding: 6px 32px;
+  }
+  .row {
+    display: grid; grid-template-columns: 150px 1fr; align-items: baseline;
+    padding: 18px 0; border-top: 1px solid var(--hairline);
+  }
+  .row:first-child { border-top: 0; }
+  .row .k { font-family: "Departure Mono", monospace; font-size: 20px; color: var(--kelly); }
+  .row .t { display: block; font-size: 26px; line-height: 1.25; font-weight: 500; }
+  .row .s { display: block; margin-top: 4px; font-size: 21px; line-height: 1.3; color: var(--slate); }
+
+  .foot { margin-top: 34px; font-size: 20px; color: var(--slate); }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <img class="logo" src="../brand/logo.svg" alt="Halyard">
+    <h1>Our <em>first</em> Head<br>of Sales</h1>
+    <p class="lede">You'll build the team selling to enterprises and marketplaces, and report to the CEO, Mira Halvorsen.</p>
+
+    <div class="card">
+      <div class="row"><span class="k">Base</span><span><span class="t">$180,000</span><span class="s">plus commission and share options</span></span></div>
+      <div class="row"><span class="k">Office</span><span><span class="t">Hybrid</span><span class="s">Singapore office 2 days a week</span></span></div>
+      <div class="row"><span class="k">Team</span><span><span class="t">64 people</span><span class="s">3 account executives in sales</span></span></div>
+      <div class="row"><span class="k">Apply by</span><span><span class="t">15 December 2026</span></span></div>
+    </div>
+
+    <p class="foot mono">halyard.dev/careers/head-of-sales</p>
+  </div>
+</body>
+</html>

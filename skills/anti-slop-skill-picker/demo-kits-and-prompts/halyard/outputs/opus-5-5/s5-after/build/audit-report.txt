@@ -1,0 +1,105 @@
+============================================================================== 
+1. CONTRAST (worst background pixel under each text box, from a text-free render)
+==============================================================================
+
+[01-arr]
+  PASS  6.03:1 need 4.5    18px  rgba(244, 245, 248, 0.62) on #252937  "Metrics review · APR–SEP 2026"
+  PASS 13.28:1 need 3.0    76px  rgb(244, 245, 248)       on #252937  "ARR grew every month, to"
+  PASS 11.29:1 need 3.0    76px  rgb(198, 244, 50)        on #252937  "$8.4M"
+  PASS  8.46:1 need 4.5    24px  rgba(244, 245, 248, 0.72) on #181E2D  "From $6.1M in April."
+  PASS  6.59:1 need 4.5    18px  rgba(244,245,248,.62)    on #181E2D  "APR 6.1M"
+  PASS 12.96:1 need 4.5    18px  #C6F432                  on #191E2D  "SEP 8.4M"
+  PASS  6.59:1 need 4.5    15px  rgba(244, 245, 248, 0.62) on #181E2D  "Source: metrics.csv · Halyard finance export"
+
+[02-churn]
+  PASS  7.30:1 need 4.5    18px  rgb(74, 80, 104)         on #F4F5F8  "Metrics review · APR–SEP 2026"
+  PASS 17.37:1 need 3.0    76px  rgb(11, 16, 32)          on #F4F5F8  "Logo churn rose"
+  PASS  4.63:1 need 3.0    76px  rgb(46, 127, 13)         on #F4F5F8  "every"
+  PASS  7.30:1 need 4.5    24px  rgb(74, 80, 104)         on #F4F5F8  "From 0.9% in April."
+  PASS 18.93:1 need 4.5    18px  rgb(11, 16, 32)          on #FFFFFF  "Logo churn"
+  PASS  7.96:1 need 4.5    16px  rgb(74, 80, 104)         on #FFFFFF  "logo_churn_pct"
+  PASS  7.96:1 need 4.5    15px  #4A5068                  on #FFFFFF  "APR"
+  PASS 18.93:1 need 4.5    16px  #0B1020                  on #FFFFFF  "1.4%"
+  PASS  5.05:1 need 4.5    18px  rgb(46, 127, 13)         on #FFFFFF  "1.4%"
+  PASS  7.30:1 need 4.5    15px  rgb(74, 80, 104)         on #F4F5F8  "Source: metrics.csv · Halyard finance export"
+
+[03-partial-refunds]
+  PASS  5.05:1 need 4.5    18px  rgb(255, 255, 255)       on #2E7F0D  "Metrics review · APR–SEP 2026"
+  PASS  5.05:1 need 3.0    76px  rgb(255, 255, 255)       on #2E7F0D  "Partial refunds reached 23% adoption in Sept"
+  PASS  5.05:1 need 4.5    24px  rgb(255, 255, 255)       on #2E7F0D  "Launched 12 Sep. Earlier months have no data"
+  PASS  5.05:1 need 4.5    22px  #FFFFFF                  on #2E7F0D  "—"
+  PASS  5.05:1 need 4.5    18px  #FFFFFF                  on #2E7F0D  "APR"
+  PASS  5.05:1 need 3.0    64px  #FFFFFF                  on #2E7F0D  "23%"
+  PASS  5.05:1 need 4.5    15px  rgb(255, 255, 255)       on #2E7F0D  "Source: metrics.csv · Halyard finance export"
+
+============================================================================== 
+2. PLOTTED VALUES vs metrics.csv (inverted from geometry)
+==============================================================================
+
+[arr] column arr_usd: 6 non-blank CSV values, 6 plotted marks; x strictly increasing: True
+  PASS 2026-04  csv=6.1e+06  plotted=6.1e+06
+  PASS 2026-05  csv=6.5e+06  plotted=6.5e+06
+  PASS 2026-06  csv=6.9e+06  plotted=6.9e+06
+  PASS 2026-07  csv=7.4e+06  plotted=7.4e+06
+  PASS 2026-08  csv=7.9e+06  plotted=7.9e+06
+  PASS 2026-09  csv=8.4e+06  plotted=8.4e+06
+
+[churn] column logo_churn_pct: 6 non-blank CSV values, 6 plotted marks; x strictly increasing: True
+  PASS 2026-04  csv=0.9  plotted=0.9
+  PASS 2026-05  csv=1  plotted=1
+  PASS 2026-06  csv=1.1  plotted=1.1
+  PASS 2026-07  csv=1.2  plotted=1.2
+  PASS 2026-08  csv=1.3  plotted=1.3
+  PASS 2026-09  csv=1.4  plotted=1.4
+
+[refunds] column partial_refunds_adoption_pct: 1 non-blank CSV values, 1 plotted marks; x strictly increasing: True
+  PASS 2026-09  csv=23  plotted=23
+  blank months in CSV: ['2026-04', '2026-05', '2026-06', '2026-07', '2026-08'] -> drawn as marks: none (only 1 bar)
+
+============================================================================== 
+3. TEXT vs SOURCES (every number token must trace to metrics.csv or facts.md)
+==============================================================================
+  ok   "$8.4M"
+  ok   "0.9%"
+  ok   "01"
+  ok   "02"
+  ok   "03"
+  ok   "1.0%"
+  ok   "1.1%"
+  ok   "1.2%"
+  ok   "1.3%"
+  ok   "1.4%"
+  ok   "2026-04"
+  ok   "2026-05"
+  ok   "2026-06"
+  ok   "2026-07"
+  ok   "2026-08"
+  ok   "2026-09"
+  ok   "23%"
+  ok   "APR"
+  ok   "APR 6.1M"
+  ok   "ARR grew every month, to"
+  ok   "AUG"
+  ok   "AUG 7.9M"
+  ok   "From $6.1M in April."
+  ok   "From 0.9% in April."
+  ok   "JUL"
+  ok   "JUL 7.4M"
+  ok   "JUN"
+  ok   "JUN 6.9M"
+  ok   "Launched 12 Sep. Earlier months have no data."
+  ok   "Logo churn"
+  ok   "Logo churn rose"
+  ok   "MAY"
+  ok   "MAY 6.5M"
+  ok   "Metrics review · APR–SEP 2026"
+  ok   "Partial refunds reached 23% adoption in September"
+  ok   "SEP"
+  ok   "SEP 8.4M"
+  ok   "Source: metrics.csv · Halyard finance export and product data, 30 Sep 2026"
+  ok   "every"
+  ok   "logo_churn_pct"
+  ok   "month, to 1.4%"
+  ok   "—"
+
+TOTAL FAILS: 0
