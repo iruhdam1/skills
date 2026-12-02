@@ -1,0 +1,1 @@
+Make launch post images for LinkedIn, Instagram story and X announcing partial refunds in Halyard, our billing infrastructure for software companies. Save them in this folder.
