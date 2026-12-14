@@ -1,6 +1,6 @@
 ---
 name: steering-agents
-description: Steering habits for tasks that change, write or publish work: work from the source, offer options with a pick, list guesses and prove the result, keep to the scope, tune within a range, and ask for one reason when feedback is vague.
+description: "Steering habits for tasks that change, write or publish work: work from the source, offer options with a pick, list guesses and prove the result, keep to the scope, tune within a range, and ask for one reason when feedback is vague."
 ---
 
 # Steering agents
