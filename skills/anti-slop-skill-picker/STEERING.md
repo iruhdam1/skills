@@ -51,3 +51,5 @@ What fails now, from 40+ one-line runs. The old tells (purple gradients, invente
 ## Which model
 
 With a skill and facts, the model matters less than the price suggests: Haiku's deck (about $0.10) matched Opus's (about $2). Sonnet was the best value: fast enough to run live and close to Opus. Costs are per run, as Claude Code reported them.
+
+For the six-pattern version from the 14 Dec session (a skill for Claude chat and Code, plus an AGENTS.md), see [steering-six-patterns/](steering-six-patterns/README.md).
