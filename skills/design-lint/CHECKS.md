@@ -90,7 +90,19 @@ Every check has an id, a severity (`fail` blocks shipping by default; `warn` is 
 - **Root cause:** Literal colors that don't respond to the theme; missing `prefers-color-scheme` / theme-class coverage.
 - **Fix:** Route all UI color through theme-aware tokens; audit any remaining literals against both themes.
 
-## 5. Accessibility
+## 5. Corners
+
+### `radius-mismatch` — warn
+- **Symptom:** Neighbouring blocks of similar size have visibly different corners: a picture at 4px above a panel at 12px.
+- **Root cause:** Each component set its own `border-radius`; they were never seen side by side.
+- **Fix:** One radius token for blocks of the same size. Small controls and pills may keep their own step.
+
+### `nested-radius` — warn
+- **Symptom:** A rounded box inside a rounded box, close to its edge, with the same radius; the gap is thicker at the corner than along the sides.
+- **Root cause:** The same radius token used on both the container and its content.
+- **Fix:** Inner radius = outer radius − padding. When the padding is equal to or larger than the outer radius, any small inner radius works.
+
+## 6. Accessibility
 
 ### `low-contrast` — fail
 - **Symptom:** Body text under WCAG AA (4.5:1; 3:1 for large text).
@@ -109,7 +121,7 @@ Every check has an id, a severity (`fail` blocks shipping by default; `warn` is 
 - **Symptom:** `<img>` without `alt` (or meaningful images with `alt=""`).
 - **Fix:** Descriptive `alt` for content images; explicit `alt=""` only for decoration.
 
-## 6. Responsive
+## 7. Responsive
 
 ### `nav-collapse` — fail
 - **Symptom:** At 390/820, navigation overlaps the logo, wraps badly, or overflows instead of folding into its mobile pattern.

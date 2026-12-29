@@ -28,7 +28,7 @@ Design lint runs a fixed catalog of checks with severities and reports what it f
 
 ### Phase 1 — Static pass (no browser needed)
 
-Grep the CSS and markup for the static checks in [CHECKS.md](CHECKS.md): raw px in layout rhythm, hex/rgba literals for UI color, orphan font-sizes, missing alt text, heading skips. Record findings before opening a browser — these are the cheapest bugs to catch.
+Grep the CSS and markup for the static checks in [CHECKS.md](CHECKS.md): raw px in layout rhythm, hex/rgba literals for UI color, orphan font-sizes, mixed border-radius values, missing alt text, heading skips. Record findings before opening a browser — these are the cheapest bugs to catch.
 
 ### Phase 2 — Visual pass
 
@@ -53,14 +53,15 @@ Required format, no substitutes:
 
 ## The check catalog
 
-Six categories, each check tagged `fail` or `warn` — full definitions with symptoms, root causes, and fixes in [CHECKS.md](CHECKS.md):
+Seven categories, each check tagged `fail` or `warn` — full definitions with symptoms, root causes, and fixes in [CHECKS.md](CHECKS.md):
 
 1. **Layout** — ghost columns, flex spread, label/body axis mismatch, hero width drift, early-wrapping text, horizontal overflow
 2. **Spacing** — raw px instead of a scale, inconsistent section gaps, missing scroll-margin
 3. **Typography** — off-scale font sizes, sub-13px mobile text, over-long lines, heading hierarchy skips
 4. **Color & tokens** — hardcoded hex for UI color, near-duplicate grays, hardcoded dark-mode values
-5. **Accessibility** — body-text contrast under WCAG AA, missing focus states, touch targets under 44px, images without alt
-6. **Responsive** — nav collapse, fixed elements obscuring content, overflowing or pixelated images
+5. **Corners** — neighbouring blocks with different radii, inner corners that repeat the outer radius
+6. **Accessibility** — body-text contrast under WCAG AA, missing focus states, touch targets under 44px, images without alt
+7. **Responsive** — nav collapse, fixed elements obscuring content, overflowing or pixelated images
 
 ## Tone
 
